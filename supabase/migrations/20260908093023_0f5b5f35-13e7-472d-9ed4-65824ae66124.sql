@@ -1,0 +1,2 @@
+REVOKE EXECUTE ON FUNCTION public.produce_recipe(uuid, numeric, uuid, numeric, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.produce_recipe(uuid, numeric, uuid, numeric, text) TO authenticated;

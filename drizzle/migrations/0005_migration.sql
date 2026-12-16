@@ -1,0 +1,2 @@
+CREATE POLICY "Operators delete backgrounds" ON storage.objects FOR DELETE TO authenticated
+  USING (bucket_id = 'church-backgrounds' AND (storage.foldername(name))[1] = public.current_business_id()::text AND private.can_church(array['pastor','projection_operator']));

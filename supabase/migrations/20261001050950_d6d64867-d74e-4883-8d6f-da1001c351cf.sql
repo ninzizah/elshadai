@@ -1,0 +1,1 @@
+ALTER FUNCTION public.current_org_type() SECURITY INVOKER;

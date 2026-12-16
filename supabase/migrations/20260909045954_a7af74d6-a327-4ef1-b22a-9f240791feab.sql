@@ -1,0 +1,2 @@
+ALTER FUNCTION public.recurring_daily_amount(numeric, public.recurrence_period, date) SET search_path = public;
+ALTER FUNCTION public.recurring_period_days(public.recurrence_period, date) SET search_path = public;

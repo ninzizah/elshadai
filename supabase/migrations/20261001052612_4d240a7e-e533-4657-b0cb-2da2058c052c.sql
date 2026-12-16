@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.tg_payroll_line_totals(), public.tg_payroll_line_calc(), public.payroll_refresh_totals(uuid) FROM anon, authenticated, public;
