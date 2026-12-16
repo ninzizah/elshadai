@@ -6,7 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { toast } from "sonner";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Store } from "lucide-react";
@@ -17,21 +23,28 @@ import type { OrgType } from "@/lib/org-types";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (search: Record<string, unknown>) => ({
-    mode: search.mode === "signup" ? ("signup" as const) : search.mode === "signin" ? ("signin" as const) : undefined,
+    mode:
+      search.mode === "signup"
+        ? ("signup" as const)
+        : search.mode === "signin"
+          ? ("signin" as const)
+          : undefined,
   }),
   head: () => ({ meta: [{ title: "Sign in — Elshadai" }] }),
   component: AuthPage,
 });
 
 function phoneToEmail(phone: string) {
-  return `${phone.replace(/\D/g, "")}@elshadai.local`;
+  return `${phone.replace(/\D/g, "")}@elshadai.app`;
 }
 
 function AuthPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const search = Route.useSearch() as { mode?: string };
-  const [mode, setMode] = useState<"signin" | "signup">(search?.mode === "signup" ? "signup" : "signin");
+  const [mode, setMode] = useState<"signin" | "signup">(
+    search?.mode === "signup" ? "signup" : "signin",
+  );
   const [loading, setLoading] = useState(false);
 
   const [phone, setPhone] = useState("");
@@ -94,13 +107,19 @@ function AuthPage() {
         if (orgType === "business") navigate({ to: "/onboarding", replace: true });
         else {
           // The product-and-sale walkthrough is for shops; other organisations start at their home.
-          await supabase.from("businesses").update({ onboarded: true }).eq("owner_id", data.user?.id ?? "");
+          await supabase
+            .from("businesses")
+            .update({ onboarded: true })
+            .eq("owner_id", data.user?.id ?? "");
           navigate({
             to:
-              orgType === "school" ? "/school"
-              : orgType === "church" ? "/church"
-              : orgType === "cooperative" ? "/cooperative"
-              : "/construction",
+              orgType === "school"
+                ? "/school"
+                : orgType === "church"
+                  ? "/church"
+                  : orgType === "cooperative"
+                    ? "/cooperative"
+                    : "/construction",
             replace: true,
           });
         }
@@ -141,16 +160,28 @@ function AuthPage() {
                 <>
                   <div>
                     <Label htmlFor="businessName">{t("auth.businessName")}</Label>
-                    <Input id="businessName" value={businessName} onChange={(e) => setBusinessName(e.target.value)} required />
+                    <Input
+                      id="businessName"
+                      value={businessName}
+                      onChange={(e) => setBusinessName(e.target.value)}
+                      required
+                    />
                   </div>
                   <div>
                     <Label htmlFor="ownerName">{t("auth.ownerName")}</Label>
-                    <Input id="ownerName" value={ownerName} onChange={(e) => setOwnerName(e.target.value)} required />
+                    <Input
+                      id="ownerName"
+                      value={ownerName}
+                      onChange={(e) => setOwnerName(e.target.value)}
+                      required
+                    />
                   </div>
                   <div>
                     <Label htmlFor="country">{t("auth.country")}</Label>
                     <Select value={country} onValueChange={(v) => setCountry(v as "RW" | "BI")}>
-                      <SelectTrigger id="country"><SelectValue /></SelectTrigger>
+                      <SelectTrigger id="country">
+                        <SelectValue />
+                      </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="RW">{t("auth.rwanda")} (RWF)</SelectItem>
                         <SelectItem value="BI">{t("auth.burundi")} (BIF)</SelectItem>
@@ -159,7 +190,12 @@ function AuthPage() {
                   </div>
                   <div>
                     <Label htmlFor="email">{t("auth.email")}</Label>
-                    <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                    <Input
+                      id="email"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                    />
                   </div>
                   <OrgTypePicker value={orgType} onChange={setOrgType} />
                   {orgType === "business" && (
@@ -169,23 +205,51 @@ function AuthPage() {
               )}
               <div>
                 <Label htmlFor="phone">{t("auth.phone")}</Label>
-                <Input id="phone" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required placeholder="+250 78..." />
+                <Input
+                  id="phone"
+                  inputMode="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  required
+                  placeholder="+250 78..."
+                />
               </div>
               <div>
                 <Label htmlFor="password">{t("auth.password")}</Label>
-                <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
+                <Input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  minLength={6}
+                />
               </div>
               <Button type="submit" className="w-full" disabled={loading}>
-                {loading ? t("common.loading") : mode === "signin" ? t("auth.signIn") : t("auth.signUp")}
+                {loading
+                  ? t("common.loading")
+                  : mode === "signin"
+                    ? t("auth.signIn")
+                    : t("auth.signUp")}
               </Button>
               <div className="text-center text-sm text-muted-foreground">
                 {mode === "signin" ? (
-                  <button type="button" onClick={() => setMode("signup")} className="hover:text-primary">
-                    {t("auth.noAccount")} <span className="font-medium text-primary">{t("auth.signUp")}</span>
+                  <button
+                    type="button"
+                    onClick={() => setMode("signup")}
+                    className="hover:text-primary"
+                  >
+                    {t("auth.noAccount")}{" "}
+                    <span className="font-medium text-primary">{t("auth.signUp")}</span>
                   </button>
                 ) : (
-                  <button type="button" onClick={() => setMode("signin")} className="hover:text-primary">
-                    {t("auth.haveAccount")} <span className="font-medium text-primary">{t("auth.signIn")}</span>
+                  <button
+                    type="button"
+                    onClick={() => setMode("signin")}
+                    className="hover:text-primary"
+                  >
+                    {t("auth.haveAccount")}{" "}
+                    <span className="font-medium text-primary">{t("auth.signIn")}</span>
                   </button>
                 )}
               </div>

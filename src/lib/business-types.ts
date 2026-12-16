@@ -52,7 +52,6 @@ export function hasServiceModule(types: readonly string[] | null | undefined) {
   return types.some((tp) => SERVICE_TYPES.includes(tp as BusinessType));
 }
 
-
 /** Production wording differs per department kind. */
 export function productionUnitKey(kind: BusinessType | null | undefined) {
   switch (kind) {
@@ -68,5 +67,5 @@ export function productionUnitKey(kind: BusinessType | null | undefined) {
 }
 
 export function phoneToEmail(phone: string) {
-  return `${phone.replace(/\D/g, "")}@elshadai.local`;
+  return `${phone.replace(/\D/g, "")}@elshadai.app`;
 }

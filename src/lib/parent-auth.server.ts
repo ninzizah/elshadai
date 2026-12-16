@@ -9,7 +9,7 @@ export function normalizePhone(raw: string): string {
 }
 
 export function parentEmail(phone: string) {
-  return `parent-${phone}@parents.elshadai.local`;
+  return `parent-${phone}@parents.elshadai.app`;
 }
 
 /** The auth password is derived server-side, so a 6-digit PIN is never the raw credential. */

@@ -7,7 +7,14 @@ const createSchema = z.object({
   phone: z.string().trim().min(6).max(30),
   password: z.string().min(6).max(72),
   departmentId: z.string().uuid().nullable().optional(),
-  role: z.enum(["manager", "cashier", "bakery_staff", "kitchen_staff", "canteen_staff", "general_staff"]),
+  role: z.enum([
+    "manager",
+    "cashier",
+    "bakery_staff",
+    "kitchen_staff",
+    "canteen_staff",
+    "general_staff",
+  ]),
 });
 
 const updateSchema = z.object({
@@ -22,7 +29,7 @@ const updateSchema = z.object({
 });
 
 function phoneToEmail(phone: string) {
-  return `${phone.replace(/\D/g, "")}@elshadai.local`;
+  return `${phone.replace(/\D/g, "")}@elshadai.app`;
 }
 
 async function assertManager(supabase: any) {
@@ -57,7 +64,9 @@ export const createStaff = createServerFn({ method: "POST" })
     });
     if (authError || !created.user) {
       const msg = authError?.message ?? "Could not create the staff login";
-      throw new Error(/already/i.test(msg) ? "This phone number is already used by another account" : msg);
+      throw new Error(
+        /already/i.test(msg) ? "This phone number is already used by another account" : msg,
+      );
     }
 
     const { error: insertError } = await supabaseAdmin.from("staff_profiles").insert({
@@ -102,13 +111,19 @@ export const updateStaff = createServerFn({ method: "POST" })
     const patch: {
       full_name?: string;
       department_id?: string | null;
-      role?: "manager" | "cashier" | "bakery_staff" | "kitchen_staff" | "canteen_staff" | "general_staff";
+      role?:
+        | "manager"
+        | "cashier"
+        | "bakery_staff"
+        | "kitchen_staff"
+        | "canteen_staff"
+        | "general_staff";
       is_active?: boolean;
     } = {};
-    if (data.fullName !== undefined) patch['full_name'] = data.fullName;
-    if (data.departmentId !== undefined) patch['department_id'] = data.departmentId;
-    if (data.role !== undefined) patch['role'] = data.role;
-    if (data.isActive !== undefined) patch['is_active'] = data.isActive;
+    if (data.fullName !== undefined) patch["full_name"] = data.fullName;
+    if (data.departmentId !== undefined) patch["department_id"] = data.departmentId;
+    if (data.role !== undefined) patch["role"] = data.role;
+    if (data.isActive !== undefined) patch["is_active"] = data.isActive;
 
     if (Object.keys(patch).length > 0) {
       const { error } = await supabaseAdmin.from("staff_profiles").update(patch).eq("id", staff.id);
