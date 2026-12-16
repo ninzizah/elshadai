@@ -81,14 +81,14 @@
     "password": "Password",
     "businessName": "Business name",
     "ownerName": "Owner's full name",
-    "email": "Email (optional)",
+    "email": "Email",
     "country": "Country",
     "haveAccount": "Already have an account?",
     "noAccount": "New here?",
     "rwanda": "Rwanda",
     "burundi": "Burundi",
     "invalidCredentials": "Wrong phone or password",
-    "phoneTaken": "Phone number already in use",
+    "phoneTaken": "Email already in use",
     "setNewPassword": "Set your own password",
     "tempPasswordHint": "You signed in with a temporary password. Choose your own password to continue.",
     "newPassword": "New password",
@@ -565,7 +565,7 @@
   },
   "staff": {
     "title": "Staff",
-    "subtitle": "Each employee signs in with their own phone and password.",
+    "subtitle": "Each employee signs in with their own email and password.",
     "add": "Add staff",
     "fullName": "Full name",
     "phone": "Phone number",
@@ -597,8 +597,10 @@
     "errors": {
       "nameRequired": "Enter the employee's full name",
       "phoneRequired": "Enter a valid phone number",
-      "passwordShort": "Password must be at least 6 characters"
-    }
+      "passwordShort": "Password must be at least 6 characters",
+      "emailRequired": "Enter a valid email address"
+    },
+    "email": "Email"
   },
   "payment": {
     "method": "Payment method",

@@ -34,9 +34,7 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
 });
 
-function phoneToEmail(phone: string) {
-  return `${phone.replace(/\D/g, "")}@elshadai.app`;
-}
+// Phone is stored as contact info; login uses a real email address.
 
 function AuthPage() {
   const { t } = useTranslation();
@@ -66,8 +64,9 @@ function AuthPage() {
     e.preventDefault();
     setLoading(true);
     try {
+      const cleanEmail = email.trim().toLowerCase();
       if (mode === "signup") {
-        if (!phone || !password || !businessName || !ownerName) {
+        if (!cleanEmail || !phone || !password || !businessName || !ownerName) {
           toast.error(t("common.error"));
           return;
         }
@@ -76,17 +75,24 @@ function AuthPage() {
           return;
         }
         const { data, error } = await supabase.auth.signUp({
-          email: phoneToEmail(phone),
+          email: cleanEmail,
           password,
-          options: { emailRedirectTo: window.location.origin, data: { phone } },
+          options: {
+            emailRedirectTo: window.location.origin,
+            data: { phone, full_name: ownerName },
+          },
         });
         if (error) {
-          toast.error(error.message.includes("registered") ? t("auth.phoneTaken") : error.message);
+          toast.error(
+            error.message.toLowerCase().includes("registered")
+              ? t("auth.phoneTaken")
+              : error.message,
+          );
           return;
         }
         if (!data.session) {
           // Attempt sign in (email confirmation may be off)
-          await supabase.auth.signInWithPassword({ email: phoneToEmail(phone), password });
+          await supabase.auth.signInWithPassword({ email: cleanEmail, password });
         }
         const currency = country === "RW" ? "RWF" : "BIF";
         const { error: bErr } = await supabase.from("businesses").insert({
@@ -94,7 +100,7 @@ function AuthPage() {
           name: businessName,
           owner_name: ownerName,
           phone,
-          email: email || null,
+          email: cleanEmail,
           country,
           currency,
           business_types: orgType === "business" ? businessTypes : [orgType],
@@ -124,8 +130,12 @@ function AuthPage() {
           });
         }
       } else {
+        if (!cleanEmail || !password) {
+          toast.error(t("common.error"));
+          return;
+        }
         const { error } = await supabase.auth.signInWithPassword({
-          email: phoneToEmail(phone),
+          email: cleanEmail,
           password,
         });
         if (error) {
@@ -156,6 +166,17 @@ function AuthPage() {
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <Label htmlFor="email">{t("auth.email")}</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  placeholder="you@example.com"
+                />
+              </div>
               {mode === "signup" && (
                 <>
                   <div>
@@ -187,15 +208,6 @@ function AuthPage() {
                         <SelectItem value="BI">{t("auth.burundi")} (BIF)</SelectItem>
                       </SelectContent>
                     </Select>
-                  </div>
-                  <div>
-                    <Label htmlFor="email">{t("auth.email")}</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                    />
                   </div>
                   <OrgTypePicker value={orgType} onChange={setOrgType} />
                   {orgType === "business" && (

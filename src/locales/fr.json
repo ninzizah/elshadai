@@ -81,14 +81,14 @@
     "password": "Mot de passe",
     "businessName": "Nom du commerce",
     "ownerName": "Nom complet du propriétaire",
-    "email": "E-mail (facultatif)",
+    "email": "E-mail",
     "country": "Pays",
     "haveAccount": "Vous avez déjà un compte ?",
     "noAccount": "Nouveau ici ?",
     "rwanda": "Rwanda",
     "burundi": "Burundi",
     "invalidCredentials": "Téléphone ou mot de passe incorrect",
-    "phoneTaken": "Numéro déjà utilisé",
+    "phoneTaken": "E-mail déjà utilisée",
     "setNewPassword": "Définissez votre mot de passe",
     "tempPasswordHint": "Vous vous êtes connecté avec un mot de passe temporaire. Choisissez le vôtre pour continuer.",
     "newPassword": "Nouveau mot de passe",
@@ -529,7 +529,7 @@
   },
   "staff": {
     "title": "Personnel",
-    "subtitle": "Chaque employé se connecte avec son propre téléphone et mot de passe.",
+    "subtitle": "Chaque employé se connecte avec sa propre adresse e-mail et son mot de passe.",
     "add": "Ajouter un employé",
     "fullName": "Nom complet",
     "phone": "Numéro de téléphone",
@@ -561,8 +561,10 @@
     "errors": {
       "nameRequired": "Saisissez le nom complet de l'employé",
       "phoneRequired": "Saisissez un numéro de téléphone valide",
-      "passwordShort": "Le mot de passe doit contenir au moins 6 caractères"
-    }
+      "passwordShort": "Le mot de passe doit contenir au moins 6 caractères",
+      "emailRequired": "Saisissez une adresse e-mail valide"
+    },
+    "email": "E-mail"
   },
   "payment": {
     "method": "Mode de paiement",

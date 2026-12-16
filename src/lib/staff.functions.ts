@@ -4,6 +4,7 @@ import { z } from "zod";
 
 const createSchema = z.object({
   fullName: z.string().trim().min(1).max(100),
+  email: z.string().trim().email().max(255),
   phone: z.string().trim().min(6).max(30),
   password: z.string().min(6).max(72),
   departmentId: z.string().uuid().nullable().optional(),
@@ -28,10 +29,6 @@ const updateSchema = z.object({
   password: z.string().min(6).max(72).optional(),
 });
 
-function phoneToEmail(phone: string) {
-  return `${phone.replace(/\D/g, "")}@elshadai.app`;
-}
-
 async function assertManager(supabase: any) {
   const { data: businessId } = await supabase.rpc("current_business_id");
   if (!businessId) throw new Error("No business for this account");
@@ -47,7 +44,7 @@ export const createStaff = createServerFn({ method: "POST" })
     const businessId = await assertManager(context.supabase);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-    const email = phoneToEmail(data.phone);
+    const email = data.email.trim().toLowerCase();
 
     const { data: existing } = await supabaseAdmin
       .from("staff_profiles")
@@ -60,13 +57,16 @@ export const createStaff = createServerFn({ method: "POST" })
       email,
       password: data.password,
       email_confirm: true,
-      user_metadata: { phone: data.phone, full_name: data.fullName, must_change_password: true },
+      user_metadata: {
+        phone: data.phone,
+        email,
+        full_name: data.fullName,
+        must_change_password: true,
+      },
     });
     if (authError || !created.user) {
       const msg = authError?.message ?? "Could not create the staff login";
-      throw new Error(
-        /already/i.test(msg) ? "This phone number is already used by another account" : msg,
-      );
+      throw new Error(/already/i.test(msg) ? "This email is already used by another account" : msg);
     }
 
     const { error: insertError } = await supabaseAdmin.from("staff_profiles").insert({
@@ -87,7 +87,7 @@ export const createStaff = createServerFn({ method: "POST" })
       actor_id: context.userId,
       entity_type: "staff",
       action: "created",
-      after_data: { full_name: data.fullName, phone: data.phone, role: data.role },
+      after_data: { full_name: data.fullName, email, phone: data.phone, role: data.role },
     });
 
     return { ok: true };

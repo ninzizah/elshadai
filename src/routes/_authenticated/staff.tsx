@@ -7,8 +7,20 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -20,9 +32,15 @@ export const Route = createFileRoute("/_authenticated/staff")({
   head: () => ({
     meta: [
       { title: "Staff accounts — Elshadai" },
-      { name: "description", content: "Create staff logins, assign departments and roles for your business." },
+      {
+        name: "description",
+        content: "Create staff logins, assign departments and roles for your business.",
+      },
       { property: "og:title", content: "Staff accounts — Elshadai" },
-      { property: "og:description", content: "Create staff logins, assign departments and roles for your business." },
+      {
+        property: "og:description",
+        content: "Create staff logins, assign departments and roles for your business.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -30,7 +48,14 @@ export const Route = createFileRoute("/_authenticated/staff")({
   component: StaffPage,
 });
 
-const ASSIGNABLE_ROLES = ["manager", "cashier", "bakery_staff", "kitchen_staff", "canteen_staff", "general_staff"] as const;
+const ASSIGNABLE_ROLES = [
+  "manager",
+  "cashier",
+  "bakery_staff",
+  "kitchen_staff",
+  "canteen_staff",
+  "general_staff",
+] as const;
 type AssignableRole = (typeof ASSIGNABLE_ROLES)[number];
 
 const NONE = "__none__";
@@ -45,6 +70,7 @@ function StaffPage() {
 
   const [open, setOpen] = useState(false);
   const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState<AssignableRole>("cashier");
@@ -74,13 +100,17 @@ function StaffPage() {
       // Validate here rather than disabling the button: a disabled button gives
       // the owner no reason why nothing happens when they tap it.
       const cleanName = fullName.trim();
+      const cleanEmail = email.trim().toLowerCase();
       const cleanPhone = phone.trim();
       if (!cleanName) throw new Error(t("staff.errors.nameRequired"));
-      if (cleanPhone.replace(/\D/g, "").length < 6) throw new Error(t("staff.errors.phoneRequired"));
+      if (!/^\S+@\S+\.\S+$/.test(cleanEmail)) throw new Error(t("staff.errors.emailRequired"));
+      if (cleanPhone.replace(/\D/g, "").length < 6)
+        throw new Error(t("staff.errors.phoneRequired"));
       if (password.length < 6) throw new Error(t("staff.errors.passwordShort"));
       return create({
         data: {
           fullName: cleanName,
+          email: cleanEmail,
           phone: cleanPhone,
           password,
           role,
@@ -92,7 +122,12 @@ function StaffPage() {
       toast.success(t("staff.created"));
       setOpen(false);
       setFormError(null);
-      setFullName(""); setPhone(""); setPassword(""); setRole("cashier"); setDepartmentId(NONE);
+      setFullName("");
+      setEmail("");
+      setPhone("");
+      setPassword("");
+      setRole("cashier");
+      setDepartmentId(NONE);
       await qc.invalidateQueries({ queryKey: ["staff"] });
     },
     onError: (e: unknown) => {
@@ -130,8 +165,7 @@ function StaffPage() {
       departmentId?: string | null;
       fullName?: string;
       password?: string;
-    }) =>
-      update({ data: input }),
+    }) => update({ data: input }),
     onSuccess: async () => {
       toast.success(t("staff.updated"));
       await qc.invalidateQueries({ queryKey: ["staff"] });
@@ -145,7 +179,11 @@ function StaffPage() {
   }
 
   if (me && !me.isOwner && !me.isManager) {
-    return <div className="rounded border p-4 text-sm text-muted-foreground">{t("staff.onlyManagers")}</div>;
+    return (
+      <div className="rounded border p-4 text-sm text-muted-foreground">
+        {t("staff.onlyManagers")}
+      </div>
+    );
   }
 
   return (
@@ -157,43 +195,96 @@ function StaffPage() {
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <Button className="gap-2"><UserPlus className="h-4 w-4" /> {t("staff.add")}</Button>
+            <Button className="gap-2">
+              <UserPlus className="h-4 w-4" /> {t("staff.add")}
+            </Button>
           </DialogTrigger>
           <DialogContent>
-            <DialogHeader><DialogTitle>{t("staff.add")}</DialogTitle></DialogHeader>
+            <DialogHeader>
+              <DialogTitle>{t("staff.add")}</DialogTitle>
+            </DialogHeader>
             <div className="space-y-3">
-              <div><Label>{t("staff.fullName")}</Label><Input value={fullName} onChange={(e) => setFullName(e.target.value)} maxLength={100} /></div>
-              <div><Label>{t("staff.phone")}</Label><Input inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+250 78..." /></div>
-              <div><Label>{t("staff.password")}</Label><Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} /></div>
+              <div>
+                <Label>{t("staff.fullName")}</Label>
+                <Input
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  maxLength={100}
+                />
+              </div>
+              <div>
+                <Label>{t("staff.email")}</Label>
+                <Input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  maxLength={255}
+                />
+              </div>
+              <div>
+                <Label>{t("staff.phone")}</Label>
+                <Input
+                  inputMode="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+250 78..."
+                />
+              </div>
+              <div>
+                <Label>{t("staff.password")}</Label>
+                <Input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  minLength={6}
+                />
+              </div>
               <p className="text-xs text-muted-foreground">{t("staff.passwordHint")}</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <Label>{t("staff.role")}</Label>
                   <Select value={role} onValueChange={(v) => setRole(v as AssignableRole)}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
                     <SelectContent>
-                      {ASSIGNABLE_ROLES.map((r) => <SelectItem key={r} value={r}>{t(`staff.roles.${r}`)}</SelectItem>)}
+                      {ASSIGNABLE_ROLES.map((r) => (
+                        <SelectItem key={r} value={r}>
+                          {t(`staff.roles.${r}`)}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </div>
                 <div>
                   <Label>{t("staff.department")}</Label>
                   <Select value={departmentId} onValueChange={setDepartmentId}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
                     <SelectContent>
                       <SelectItem value={NONE}>{t("departments.unassigned")}</SelectItem>
-                      {departments.map((d) => <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>)}
+                      {departments.map((d) => (
+                        <SelectItem key={d.id} value={d.id}>
+                          {d.name}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </div>
               </div>
               {formError && (
-                <div className="rounded border border-destructive/40 bg-destructive/5 p-2 text-sm text-destructive">{formError}</div>
+                <div className="rounded border border-destructive/40 bg-destructive/5 p-2 text-sm text-destructive">
+                  {formError}
+                </div>
               )}
               <Button
                 className="w-full"
                 disabled={createMut.isPending}
-                onClick={() => { setFormError(null); createMut.mutate(); }}
+                onClick={() => {
+                  setFormError(null);
+                  createMut.mutate();
+                }}
               >
                 {createMut.isPending ? t("common.loading") : t("staff.save")}
               </Button>
@@ -203,14 +294,19 @@ function StaffPage() {
       </div>
 
       <Card>
-        <CardHeader><CardTitle className="text-base">{t("staff.title")}</CardTitle></CardHeader>
+        <CardHeader>
+          <CardTitle className="text-base">{t("staff.title")}</CardTitle>
+        </CardHeader>
         <CardContent>
           {(staff.data ?? []).length === 0 ? (
             <div className="text-sm text-muted-foreground">{t("staff.empty")}</div>
           ) : (
             <ul className="space-y-2">
               {(staff.data ?? []).map((s: any) => (
-                <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 rounded border p-3 text-sm">
+                <li
+                  key={s.id}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded border p-3 text-sm"
+                >
                   <div className="min-w-0">
                     <div className="font-medium">{s.full_name}</div>
                     <div className="text-xs text-muted-foreground">
@@ -242,36 +338,66 @@ function StaffPage() {
 
       <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
         <DialogContent>
-          <DialogHeader><DialogTitle>{t("staff.editTitle")}</DialogTitle></DialogHeader>
+          <DialogHeader>
+            <DialogTitle>{t("staff.editTitle")}</DialogTitle>
+          </DialogHeader>
           <div className="space-y-3">
-            <div><Label>{t("staff.fullName")}</Label><Input value={editName} onChange={(e) => setEditName(e.target.value)} maxLength={100} /></div>
+            <div>
+              <Label>{t("staff.fullName")}</Label>
+              <Input
+                value={editName}
+                onChange={(e) => setEditName(e.target.value)}
+                maxLength={100}
+              />
+            </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
                 <Label>{t("staff.role")}</Label>
                 <Select value={editRole} onValueChange={(v) => setEditRole(v as AssignableRole)}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
                   <SelectContent>
-                    {ASSIGNABLE_ROLES.map((r) => <SelectItem key={r} value={r}>{t(`staff.roles.${r}`)}</SelectItem>)}
+                    {ASSIGNABLE_ROLES.map((r) => (
+                      <SelectItem key={r} value={r}>
+                        {t(`staff.roles.${r}`)}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
               <div>
                 <Label>{t("staff.department")}</Label>
                 <Select value={editDept} onValueChange={setEditDept}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
                   <SelectContent>
                     <SelectItem value={NONE}>{t("departments.unassigned")}</SelectItem>
-                    {departments.map((d) => <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>)}
+                    {departments.map((d) => (
+                      <SelectItem key={d.id} value={d.id}>
+                        {d.name}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
             </div>
             <div>
               <Label>{t("staff.resetPassword")}</Label>
-              <Input type="password" value={editPassword} onChange={(e) => setEditPassword(e.target.value)} minLength={6} />
+              <Input
+                type="password"
+                value={editPassword}
+                onChange={(e) => setEditPassword(e.target.value)}
+                minLength={6}
+              />
               <p className="mt-1 text-xs text-muted-foreground">{t("staff.newPasswordHint")}</p>
             </div>
-            <Button className="w-full" onClick={saveEdit} disabled={updateMut.isPending || !editName.trim()}>
+            <Button
+              className="w-full"
+              onClick={saveEdit}
+              disabled={updateMut.isPending || !editName.trim()}
+            >
               {updateMut.isPending ? t("common.loading") : t("common.save")}
             </Button>
           </div>

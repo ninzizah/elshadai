@@ -81,14 +81,14 @@
     "password": "Nenosiri",
     "businessName": "Jina la biashara",
     "ownerName": "Jina kamili la mmiliki",
-    "email": "Barua pepe (si lazima)",
+    "email": "Barua pepe",
     "country": "Nchi",
     "haveAccount": "Una akaunti tayari?",
     "noAccount": "Mgeni hapa?",
     "rwanda": "Rwanda",
     "burundi": "Burundi",
     "invalidCredentials": "Simu au nenosiri si sahihi",
-    "phoneTaken": "Nambari hii tayari inatumika",
+    "phoneTaken": "Barua pepe tayari inatumika",
     "setNewPassword": "Weka nenosiri lako",
     "tempPasswordHint": "Umeingia kwa nenosiri la muda. Chagua nenosiri lako mwenyewe ili kuendelea.",
     "newPassword": "Nenosiri jipya",
@@ -529,7 +529,7 @@
   },
   "staff": {
     "title": "Wafanyakazi",
-    "subtitle": "Kila mfanyakazi huingia kwa simu na nenosiri lake mwenyewe.",
+    "subtitle": "Kila mfanyakazi huingia na barua pepe na nenosiri lake mwenyewe.",
     "add": "Ongeza mfanyakazi",
     "fullName": "Jina kamili",
     "phone": "Namba ya simu",
@@ -561,8 +561,10 @@
     "errors": {
       "nameRequired": "Andika jina kamili la mfanyakazi",
       "phoneRequired": "Andika namba sahihi ya simu",
-      "passwordShort": "Nenosiri liwe na angalau herufi 6"
-    }
+      "passwordShort": "Nenosiri liwe na angalau herufi 6",
+      "emailRequired": "Weka barua pepe halali"
+    },
+    "email": "Barua pepe"
   },
   "payment": {
     "method": "Njia ya malipo",

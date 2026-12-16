@@ -66,6 +66,3 @@ export function productionUnitKey(kind: BusinessType | null | undefined) {
   }
 }
 
-export function phoneToEmail(phone: string) {
-  return `${phone.replace(/\D/g, "")}@elshadai.app`;
-}

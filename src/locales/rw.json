@@ -81,14 +81,14 @@
     "password": "Ijambobanga",
     "businessName": "Izina ry'ubucuruzi",
     "ownerName": "Amazina ya nyiri ubucuruzi",
-    "email": "Imeyili (si ngombwa)",
+    "email": "Imereri",
     "country": "Igihugu",
     "haveAccount": "Usanzwe ufite konti?",
     "noAccount": "Ntabwo ufite konti?",
     "rwanda": "U Rwanda",
     "burundi": "U Burundi",
     "invalidCredentials": "Telefone cyangwa ijambobanga si byo",
-    "phoneTaken": "Iyi telefone imaze gukoreshwa",
+    "phoneTaken": "Imereri ikoreshwa",
     "setNewPassword": "Shyiraho ijambo ry'ibanga ryawe",
     "tempPasswordHint": "Winjiye ukoresheje ijambo ry'ibanga ry'agateganyo. Hitamo iryawe kugira ngo ukomeze.",
     "newPassword": "Ijambo ry'ibanga rishya",
@@ -529,7 +529,7 @@
   },
   "staff": {
     "title": "Abakozi",
-    "subtitle": "Buri mukozi yinjira akoresheje telefoni ye n'ijambobanga rye.",
+    "subtitle": "Burundi wese yinjira akoresha imereri ye n’ijambobanga.",
     "add": "Ongeraho umukozi",
     "fullName": "Amazina yose",
     "phone": "Nimero ya telefoni",
@@ -561,8 +561,10 @@
     "errors": {
       "nameRequired": "Andika amazina yuzuye y'umukozi",
       "phoneRequired": "Andika nimero ya telefone nyayo",
-      "passwordShort": "Ijambobanga rigomba kugira nibura inyuguti 6"
-    }
+      "passwordShort": "Ijambobanga rigomba kugira nibura inyuguti 6",
+      "emailRequired": "Andika imereri y'ukuri"
+    },
+    "email": "Imereri"
   },
   "payment": {
     "method": "Uburyo bwo kwishyura",
