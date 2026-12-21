@@ -304,14 +304,90 @@ function Finance() {
 
       <StartingPosition currency={currency} />
 
-      <Tabs defaultValue="income">
+      <Tabs defaultValue="journal">
         <TabsList className="flex flex-wrap justify-start">
+          <TabsTrigger value="journal">{t("finance.journal")}</TabsTrigger>
+          <TabsTrigger value="trial">{t("finance.trialBalance")}</TabsTrigger>
           <TabsTrigger value="income">{t("finance.incomeStatement")}</TabsTrigger>
           <TabsTrigger value="balance">{t("finance.balanceSheet")}</TabsTrigger>
           <TabsTrigger value="cash">{t("finance.cashFlow")}</TabsTrigger>
-          <TabsTrigger value="trial">{t("finance.trialBalance")}</TabsTrigger>
-          <TabsTrigger value="journal">{t("finance.journal")}</TabsTrigger>
         </TabsList>
+
+        {/* ---------- Journal ---------- */}
+        <TabsContent value="journal" className="mt-4">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">{t("finance.journal")}</CardTitle>
+              <p className="text-sm text-muted-foreground">{t("finance.journalHint")}</p>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {(journal.data ?? []).length === 0 && <div className="text-sm text-muted-foreground">{t("common.empty")}</div>}
+              {(journal.data ?? []).map((e) => (
+                <div key={e.entry_id} className="rounded-lg border p-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div className="font-medium">{e.memo}</div>
+                    <div className="text-xs text-muted-foreground">{e.entry_date}</div>
+                  </div>
+                  <ul className="mt-3 space-y-1.5">
+                    {e.lines.map((l, i) => (
+                      <li key={i} className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+                        <span className={num(l.credit) > 0 ? "pl-6 text-muted-foreground" : ""}>
+                          {l.code} · {l.name}
+                        </span>
+                        <span className="tabular-nums">
+                          {num(l.debit) > 0
+                            ? `${t("finance.debit")} ${formatCurrency(num(l.debit), currency)}`
+                            : `${t("finance.credit")} ${formatCurrency(num(l.credit), currency)}`}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        </TabsContent>
+        {/* ---------- Trial balance ---------- */}
+        <TabsContent value="trial" className="mt-4">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">{t("finance.trialBalance")}</CardTitle>
+              <p className="text-sm text-muted-foreground">{t("finance.trialHint")}</p>
+            </CardHeader>
+            <CardContent className="overflow-x-auto p-0">
+              <table className="w-full min-w-[560px] text-sm">
+                <thead className="border-b bg-muted/40 text-left">
+                  <tr>
+                    <th className="px-4 py-3 font-medium">{t("finance.account")}</th>
+                    <th className="px-4 py-3 text-right font-medium">{t("finance.debit")}</th>
+                    <th className="px-4 py-3 text-right font-medium">{t("finance.credit")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(periodTb.data ?? []).map((r) => (
+                    <tr
+                      key={r.account_id}
+                      onClick={() => setLedgerAccount(r)}
+                      className="cursor-pointer border-b last:border-0 hover:bg-muted/40"
+                    >
+                      <td className="px-4 py-3">
+                        <div className="font-medium">{r.name}</div>
+                        <div className="text-xs text-muted-foreground">{r.code}</div>
+                      </td>
+                      <td className="px-4 py-3 text-right tabular-nums">{formatCurrency(num(r.debit), currency)}</td>
+                      <td className="px-4 py-3 text-right tabular-nums">{formatCurrency(num(r.credit), currency)}</td>
+                    </tr>
+                  ))}
+                  <tr className="bg-muted/40 font-semibold">
+                    <td className="px-4 py-3">{t("common.total")}</td>
+                    <td className="px-4 py-3 text-right tabular-nums">{formatCurrency(tbTotals.debit, currency)}</td>
+                    <td className="px-4 py-3 text-right tabular-nums">{formatCurrency(tbTotals.credit, currency)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </CardContent>
+          </Card>
+        </TabsContent>
 
         {/* ---------- Income statement ---------- */}
         <TabsContent value="income" className="mt-4">
@@ -437,48 +513,6 @@ function Finance() {
               </div>
             </CardContent>
 
-          </Card>
-        </TabsContent>
-
-        {/* ---------- Trial balance ---------- */}
-        <TabsContent value="trial" className="mt-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">{t("finance.trialBalance")}</CardTitle>
-              <p className="text-sm text-muted-foreground">{t("finance.trialHint")}</p>
-            </CardHeader>
-            <CardContent className="overflow-x-auto p-0">
-              <table className="w-full min-w-[560px] text-sm">
-                <thead className="border-b bg-muted/40 text-left">
-                  <tr>
-                    <th className="px-4 py-3 font-medium">{t("finance.account")}</th>
-                    <th className="px-4 py-3 text-right font-medium">{t("finance.debit")}</th>
-                    <th className="px-4 py-3 text-right font-medium">{t("finance.credit")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {(periodTb.data ?? []).map((r) => (
-                    <tr
-                      key={r.account_id}
-                      onClick={() => setLedgerAccount(r)}
-                      className="cursor-pointer border-b last:border-0 hover:bg-muted/40"
-                    >
-                      <td className="px-4 py-3">
-                        <div className="font-medium">{r.name}</div>
-                        <div className="text-xs text-muted-foreground">{r.code}</div>
-                      </td>
-                      <td className="px-4 py-3 text-right tabular-nums">{formatCurrency(num(r.debit), currency)}</td>
-                      <td className="px-4 py-3 text-right tabular-nums">{formatCurrency(num(r.credit), currency)}</td>
-                    </tr>
-                  ))}
-                  <tr className="bg-muted/40 font-semibold">
-                    <td className="px-4 py-3">{t("common.total")}</td>
-                    <td className="px-4 py-3 text-right tabular-nums">{formatCurrency(tbTotals.debit, currency)}</td>
-                    <td className="px-4 py-3 text-right tabular-nums">{formatCurrency(tbTotals.credit, currency)}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </CardContent>
           </Card>
         </TabsContent>
 
