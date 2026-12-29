@@ -23,9 +23,16 @@ export const Route = createFileRoute("/_authenticated/finance")({
   head: () => ({
     meta: [
       { title: "Financial Center — Elshadai" },
-      { name: "description", content: "Journal, ledger, trial balance, income statement, balance sheet and cash flow for your business." },
+      {
+        name: "description",
+        content:
+          "Journal, ledger, trial balance, income statement, balance sheet and cash flow for your business.",
+      },
       { property: "og:title", content: "Financial Center — Elshadai" },
-      { property: "og:description", content: "Trustworthy accounting records generated automatically from your daily activity." },
+      {
+        property: "og:description",
+        content: "Trustworthy accounting records generated automatically from your daily activity.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -49,18 +56,29 @@ type JournalRow = {
   entry_date: string;
   memo: string;
   source_type: string;
+  source_id: string | null;
   lines: { code: string; name: string; debit: number; credit: number; memo: string | null }[];
   total: number;
 };
 
 type CashRow = { bucket: string; inflow: number; outflow: number };
 
-type CashPosition = { opening: number; inflow: number; outflow: number; closing: number; accounts_total: number };
-
+type CashPosition = {
+  opening: number;
+  inflow: number;
+  outflow: number;
+  closing: number;
+  accounts_total: number;
+};
 
 // The generated types do not know about the new accounting routines yet.
 const rpc = (name: string, args: Record<string, unknown>) =>
-  (supabase.rpc as unknown as (n: string, a: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }>)(name, args);
+  (
+    supabase.rpc as unknown as (
+      n: string,
+      a: Record<string, unknown>,
+    ) => Promise<{ data: unknown; error: { message: string } | null }>
+  )(name, args);
 
 function isoDay(d: Date) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -145,14 +163,28 @@ function Finance() {
     },
   });
 
-
   const ledger = useQuery({
     queryKey: ["gl-ledger", ledgerAccount?.account_id, from, to],
     enabled: !!ledgerAccount,
     queryFn: async () => {
-      const { data, error } = await rpc("gl_ledger", { p_account_id: ledgerAccount!.account_id, p_from: null, p_to: to });
+      const { data, error } = await rpc("gl_ledger", {
+        p_account_id: ledgerAccount!.account_id,
+        p_from: null,
+        p_to: to,
+      });
       if (error) throw new Error(error.message);
-      return (data as { entry_id: string; entry_date: string; memo: string; source_type: string; line_memo: string | null; debit: number; credit: number }[]) ?? [];
+      return (
+        (data as {
+          entry_id: string;
+          entry_date: string;
+          memo: string;
+          source_type: string;
+          source_id: string | null;
+          line_memo: string | null;
+          debit: number;
+          credit: number;
+        }[]) ?? []
+      );
     },
   });
 
@@ -187,7 +219,8 @@ function Finance() {
     const assets = rows.filter((r) => r.type === "asset");
     const liabilities = rows.filter((r) => r.type === "liability");
     const equity = rows.filter((r) => r.type === "equity");
-    const retained = sum(rows.filter((r) => r.type === "revenue")) - sum(rows.filter((r) => r.type === "expense"));
+    const retained =
+      sum(rows.filter((r) => r.type === "revenue")) - sum(rows.filter((r) => r.type === "expense"));
     const assetsTotal = sum(assets);
     const liabilitiesTotal = sum(liabilities);
     const equityTotal = sum(equity) + retained;
@@ -205,9 +238,11 @@ function Finance() {
 
   const cashRows = cash.data ?? [];
   const cashNet = num(cashPosition.data?.inflow) - num(cashPosition.data?.outflow);
-  const cashReconciles = Math.abs(num(cashPosition.data?.closing) - num(cashPosition.data?.accounts_total)) < 1;
-  const cashOnHand = (cumulativeTb.data ?? []).filter((r) => r.is_cash).reduce((s, r) => s + num(r.balance), 0);
-
+  const cashReconciles =
+    Math.abs(num(cashPosition.data?.closing) - num(cashPosition.data?.accounts_total)) < 1;
+  const cashOnHand = (cumulativeTb.data ?? [])
+    .filter((r) => r.is_cash)
+    .reduce((s, r) => s + num(r.balance), 0);
 
   const tbTotals = useMemo(() => {
     const rows = periodTb.data ?? [];
@@ -294,8 +329,16 @@ function Finance() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Kpi label={t("finance.revenue")} value={formatCurrency(income.revenueTotal, currency)} />
         <Kpi label={t("finance.grossProfit")} value={formatCurrency(income.gross, currency)} />
-        <Kpi label={t("finance.netProfit")} value={formatCurrency(income.net, currency)} tone={income.net >= 0 ? "good" : "bad"} />
-        <Kpi label={t("finance.cashPosition")} value={formatCurrency(cashOnHand, currency)} sub={t("finance.cashPositionHint")} />
+        <Kpi
+          label={t("finance.netProfit")}
+          value={formatCurrency(income.net, currency)}
+          tone={income.net >= 0 ? "good" : "bad"}
+        />
+        <Kpi
+          label={t("finance.cashPosition")}
+          value={formatCurrency(cashOnHand, currency)}
+          sub={t("finance.cashPositionHint")}
+        />
       </div>
 
       <FinancialHealth currency={currency} />
@@ -321,16 +364,25 @@ function Finance() {
               <p className="text-sm text-muted-foreground">{t("finance.journalHint")}</p>
             </CardHeader>
             <CardContent className="space-y-3">
-              {(journal.data ?? []).length === 0 && <div className="text-sm text-muted-foreground">{t("common.empty")}</div>}
+              {(journal.data ?? []).length === 0 && (
+                <div className="text-sm text-muted-foreground">{t("common.empty")}</div>
+              )}
               {(journal.data ?? []).map((e) => (
                 <div key={e.entry_id} className="rounded-lg border p-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div className="font-medium">{e.memo}</div>
                     <div className="text-xs text-muted-foreground">{e.entry_date}</div>
                   </div>
+                  <div className="mt-1 text-[11px] text-muted-foreground">
+                    {e.source_type}
+                    {e.source_id ? <span className="ml-2 font-mono">{e.source_id}</span> : null}
+                  </div>
                   <ul className="mt-3 space-y-1.5">
                     {e.lines.map((l, i) => (
-                      <li key={i} className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+                      <li
+                        key={i}
+                        className="flex flex-wrap items-baseline justify-between gap-2 text-sm"
+                      >
                         <span className={num(l.credit) > 0 ? "pl-6 text-muted-foreground" : ""}>
                           {l.code} · {l.name}
                         </span>
@@ -374,14 +426,22 @@ function Finance() {
                         <div className="font-medium">{r.name}</div>
                         <div className="text-xs text-muted-foreground">{r.code}</div>
                       </td>
-                      <td className="px-4 py-3 text-right tabular-nums">{formatCurrency(num(r.debit), currency)}</td>
-                      <td className="px-4 py-3 text-right tabular-nums">{formatCurrency(num(r.credit), currency)}</td>
+                      <td className="px-4 py-3 text-right tabular-nums">
+                        {formatCurrency(num(r.debit), currency)}
+                      </td>
+                      <td className="px-4 py-3 text-right tabular-nums">
+                        {formatCurrency(num(r.credit), currency)}
+                      </td>
                     </tr>
                   ))}
                   <tr className="bg-muted/40 font-semibold">
                     <td className="px-4 py-3">{t("common.total")}</td>
-                    <td className="px-4 py-3 text-right tabular-nums">{formatCurrency(tbTotals.debit, currency)}</td>
-                    <td className="px-4 py-3 text-right tabular-nums">{formatCurrency(tbTotals.credit, currency)}</td>
+                    <td className="px-4 py-3 text-right tabular-nums">
+                      {formatCurrency(tbTotals.debit, currency)}
+                    </td>
+                    <td className="px-4 py-3 text-right tabular-nums">
+                      {formatCurrency(tbTotals.credit, currency)}
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -399,19 +459,42 @@ function Finance() {
             <CardContent className="space-y-1">
               <SectionLabel>{t("finance.revenue")}</SectionLabel>
               {income.revenue.map((r) => (
-                <Line key={r.account_id} label={r.name} value={formatCurrency(num(r.balance), currency)} onClick={() => setLedgerAccount(r)} />
+                <Line
+                  key={r.account_id}
+                  label={r.name}
+                  value={formatCurrency(num(r.balance), currency)}
+                  onClick={() => setLedgerAccount(r)}
+                />
               ))}
-              <Line label={t("finance.totalRevenue")} value={formatCurrency(income.revenueTotal, currency)} strong />
+              <Line
+                label={t("finance.totalRevenue")}
+                value={formatCurrency(income.revenueTotal, currency)}
+                strong
+              />
 
               <SectionLabel>{t("finance.cogs")}</SectionLabel>
               {income.cogs.map((r) => (
-                <Line key={r.account_id} label={r.name} value={formatCurrency(num(r.balance), currency)} onClick={() => setLedgerAccount(r)} />
+                <Line
+                  key={r.account_id}
+                  label={r.name}
+                  value={formatCurrency(num(r.balance), currency)}
+                  onClick={() => setLedgerAccount(r)}
+                />
               ))}
-              <Line label={t("finance.grossProfit")} value={formatCurrency(income.gross, currency)} strong />
+              <Line
+                label={t("finance.grossProfit")}
+                value={formatCurrency(income.gross, currency)}
+                strong
+              />
 
               <SectionLabel>{t("finance.runningCosts")}</SectionLabel>
               {[...income.running, ...income.losses].map((r) => (
-                <Line key={r.account_id} label={r.name} value={formatCurrency(num(r.balance), currency)} onClick={() => setLedgerAccount(r)} />
+                <Line
+                  key={r.account_id}
+                  label={r.name}
+                  value={formatCurrency(num(r.balance), currency)}
+                  onClick={() => setLedgerAccount(r)}
+                />
               ))}
               <Line
                 label={t("finance.totalCosts")}
@@ -421,7 +504,9 @@ function Finance() {
 
               <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 rounded-lg border bg-muted/40 p-4">
                 <span className="text-sm font-semibold">{t("finance.netProfit")}</span>
-                <span className={`text-2xl font-bold ${income.net >= 0 ? "text-emerald-600" : "text-destructive"}`}>
+                <span
+                  className={`text-2xl font-bold ${income.net >= 0 ? "text-emerald-600" : "text-destructive"}`}
+                >
                   {formatCurrency(income.net, currency)}
                 </span>
               </div>
@@ -433,39 +518,84 @@ function Finance() {
         <TabsContent value="balance" className="mt-4 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm text-muted-foreground">{t("finance.asOf")}</span>
-            <Input type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} className="w-48" />
+            <Input
+              type="date"
+              value={asOf}
+              onChange={(e) => setAsOf(e.target.value)}
+              className="w-48"
+            />
           </div>
           <div className="grid gap-4 lg:grid-cols-2">
             <Card>
-              <CardHeader><CardTitle className="text-base">{t("finance.assets")}</CardTitle></CardHeader>
+              <CardHeader>
+                <CardTitle className="text-base">{t("finance.assets")}</CardTitle>
+              </CardHeader>
               <CardContent className="space-y-1">
                 {balanceSheet.assets.map((r) => (
-                  <Line key={r.account_id} label={r.name} value={formatCurrency(num(r.balance), currency)} onClick={() => setLedgerAccount(r)} />
+                  <Line
+                    key={r.account_id}
+                    label={r.name}
+                    value={formatCurrency(num(r.balance), currency)}
+                    onClick={() => setLedgerAccount(r)}
+                  />
                 ))}
-                <Line label={t("finance.totalAssets")} value={formatCurrency(balanceSheet.assetsTotal, currency)} strong />
+                <Line
+                  label={t("finance.totalAssets")}
+                  value={formatCurrency(balanceSheet.assetsTotal, currency)}
+                  strong
+                />
               </CardContent>
             </Card>
             <Card>
-              <CardHeader><CardTitle className="text-base">{t("finance.liabilitiesEquity")}</CardTitle></CardHeader>
+              <CardHeader>
+                <CardTitle className="text-base">{t("finance.liabilitiesEquity")}</CardTitle>
+              </CardHeader>
               <CardContent className="space-y-1">
                 <SectionLabel>{t("finance.liabilities")}</SectionLabel>
                 {balanceSheet.liabilities.map((r) => (
-                  <Line key={r.account_id} label={r.name} value={formatCurrency(num(r.balance), currency)} onClick={() => setLedgerAccount(r)} />
+                  <Line
+                    key={r.account_id}
+                    label={r.name}
+                    value={formatCurrency(num(r.balance), currency)}
+                    onClick={() => setLedgerAccount(r)}
+                  />
                 ))}
-                <Line label={t("finance.totalLiabilities")} value={formatCurrency(balanceSheet.liabilitiesTotal, currency)} strong />
+                <Line
+                  label={t("finance.totalLiabilities")}
+                  value={formatCurrency(balanceSheet.liabilitiesTotal, currency)}
+                  strong
+                />
                 <SectionLabel>{t("finance.equity")}</SectionLabel>
                 {balanceSheet.equity.map((r) => (
-                  <Line key={r.account_id} label={r.name} value={formatCurrency(num(r.balance), currency)} onClick={() => setLedgerAccount(r)} />
+                  <Line
+                    key={r.account_id}
+                    label={r.name}
+                    value={formatCurrency(num(r.balance), currency)}
+                    onClick={() => setLedgerAccount(r)}
+                  />
                 ))}
-                <Line label={t("finance.retainedEarnings")} value={formatCurrency(balanceSheet.retained, currency)} />
-                <Line label={t("finance.totalEquity")} value={formatCurrency(balanceSheet.equityTotal, currency)} strong />
+                <Line
+                  label={t("finance.retainedEarnings")}
+                  value={formatCurrency(balanceSheet.retained, currency)}
+                />
+                <Line
+                  label={t("finance.totalEquity")}
+                  value={formatCurrency(balanceSheet.equityTotal, currency)}
+                  strong
+                />
               </CardContent>
             </Card>
           </div>
           <Card>
             <CardContent className="flex flex-wrap items-center justify-between gap-2 p-4 text-sm">
               <span className="text-muted-foreground">{t("finance.checkLabel")}</span>
-              <span className={Math.abs(balanceSheet.difference) < 1 ? "font-semibold text-emerald-600" : "font-semibold text-destructive"}>
+              <span
+                className={
+                  Math.abs(balanceSheet.difference) < 1
+                    ? "font-semibold text-emerald-600"
+                    : "font-semibold text-destructive"
+                }
+              >
                 {Math.abs(balanceSheet.difference) < 1
                   ? t("finance.checkOk")
                   : `${t("finance.checkOff")} ${formatCurrency(balanceSheet.difference, currency)}`}
@@ -482,10 +612,16 @@ function Finance() {
               <p className="text-sm text-muted-foreground">{t("finance.cashFlowHint")}</p>
             </CardHeader>
             <CardContent className="space-y-1">
-              <Line label={t("finance.openingCash")} value={formatCurrency(num(cashPosition.data?.opening), currency)} strong />
+              <Line
+                label={t("finance.openingCash")}
+                value={formatCurrency(num(cashPosition.data?.opening), currency)}
+                strong
+              />
 
               <SectionLabel>{t("finance.movements")}</SectionLabel>
-              {cashRows.length === 0 && <div className="text-sm text-muted-foreground">{t("common.empty")}</div>}
+              {cashRows.length === 0 && (
+                <div className="text-sm text-muted-foreground">{t("common.empty")}</div>
+              )}
               {cashRows.map((r) => (
                 <Line
                   key={r.bucket}
@@ -493,26 +629,39 @@ function Finance() {
                   value={formatCurrency(num(r.inflow) - num(r.outflow), currency)}
                 />
               ))}
-              <Line label={t("finance.moneyIn")} value={formatCurrency(num(cashPosition.data?.inflow), currency)} />
-              <Line label={t("finance.moneyOut")} value={formatCurrency(num(cashPosition.data?.outflow), currency)} />
+              <Line
+                label={t("finance.moneyIn")}
+                value={formatCurrency(num(cashPosition.data?.inflow), currency)}
+              />
+              <Line
+                label={t("finance.moneyOut")}
+                value={formatCurrency(num(cashPosition.data?.outflow), currency)}
+              />
               <Line label={t("finance.netCash")} value={formatCurrency(cashNet, currency)} strong />
 
               <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 rounded-lg border bg-muted/40 p-4">
                 <span className="text-sm font-semibold">{t("finance.closingCash")}</span>
-                <span className={`text-2xl font-bold ${num(cashPosition.data?.closing) >= 0 ? "text-emerald-600" : "text-destructive"}`}>
+                <span
+                  className={`text-2xl font-bold ${num(cashPosition.data?.closing) >= 0 ? "text-emerald-600" : "text-destructive"}`}
+                >
                   {formatCurrency(num(cashPosition.data?.closing), currency)}
                 </span>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-4 text-sm">
                 <span className="text-muted-foreground">{t("finance.cashCheckLabel")}</span>
-                <span className={cashReconciles ? "font-semibold text-emerald-600" : "font-semibold text-destructive"}>
+                <span
+                  className={
+                    cashReconciles
+                      ? "font-semibold text-emerald-600"
+                      : "font-semibold text-destructive"
+                  }
+                >
                   {cashReconciles
                     ? t("finance.checkOk")
                     : `${t("finance.checkOff")} ${formatCurrency(num(cashPosition.data?.closing) - num(cashPosition.data?.accounts_total), currency)}`}
                 </span>
               </div>
             </CardContent>
-
           </Card>
         </TabsContent>
 
@@ -524,7 +673,9 @@ function Finance() {
               <p className="text-sm text-muted-foreground">{t("finance.journalHint")}</p>
             </CardHeader>
             <CardContent className="space-y-3">
-              {(journal.data ?? []).length === 0 && <div className="text-sm text-muted-foreground">{t("common.empty")}</div>}
+              {(journal.data ?? []).length === 0 && (
+                <div className="text-sm text-muted-foreground">{t("common.empty")}</div>
+              )}
               {(journal.data ?? []).map((e) => (
                 <div key={e.entry_id} className="rounded-lg border p-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -533,7 +684,10 @@ function Finance() {
                   </div>
                   <ul className="mt-3 space-y-1.5">
                     {e.lines.map((l, i) => (
-                      <li key={i} className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+                      <li
+                        key={i}
+                        className="flex flex-wrap items-baseline justify-between gap-2 text-sm"
+                      >
                         <span className={num(l.credit) > 0 ? "pl-6 text-muted-foreground" : ""}>
                           {l.code} · {l.name}
                         </span>
@@ -559,12 +713,24 @@ function Finance() {
           </SheetHeader>
           <div className="mt-4 space-y-2 px-4 pb-8">
             <p className="text-sm text-muted-foreground">{t("finance.ledgerHint")}</p>
-            {(ledger.data ?? []).length === 0 && <div className="text-sm text-muted-foreground">{t("common.empty")}</div>}
+            {(ledger.data ?? []).length === 0 && (
+              <div className="text-sm text-muted-foreground">{t("common.empty")}</div>
+            )}
             {(ledger.data ?? []).map((l, i) => (
-              <div key={`${l.entry_id}-${i}`} className="flex flex-wrap items-baseline justify-between gap-2 rounded-md border p-3 text-sm">
+              <div
+                key={`${l.entry_id}-${i}`}
+                className="flex flex-wrap items-baseline justify-between gap-2 rounded-md border p-3 text-sm"
+              >
                 <div className="min-w-0">
                   <div className="truncate font-medium">{l.memo}</div>
-                  <div className="text-xs text-muted-foreground">{l.entry_date}{l.line_memo ? ` · ${l.line_memo}` : ""}</div>
+                  <div className="text-xs text-muted-foreground">
+                    {l.entry_date}
+                    {l.line_memo ? ` · ${l.line_memo}` : ""}
+                  </div>
+                  <div className="truncate text-[11px] text-muted-foreground">
+                    {l.source_type}
+                    {l.source_id ? <span className="ml-2 font-mono">{l.source_id}</span> : null}
+                  </div>
                 </div>
                 <span className="tabular-nums">
                   {num(l.debit) > 0
@@ -580,12 +746,26 @@ function Finance() {
   );
 }
 
-function Kpi({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: "good" | "bad" }) {
+function Kpi({
+  label,
+  value,
+  sub,
+  tone,
+}: {
+  label: string;
+  value: string;
+  sub?: string;
+  tone?: "good" | "bad";
+}) {
   return (
     <Card>
       <CardContent className="p-5">
         <div className="text-xs uppercase tracking-wide text-muted-foreground">{label}</div>
-        <div className={`mt-2 text-2xl font-bold ${tone === "good" ? "text-emerald-600" : tone === "bad" ? "text-destructive" : ""}`}>{value}</div>
+        <div
+          className={`mt-2 text-2xl font-bold ${tone === "good" ? "text-emerald-600" : tone === "bad" ? "text-destructive" : ""}`}
+        >
+          {value}
+        </div>
         {sub && <div className="mt-1 text-xs text-muted-foreground">{sub}</div>}
       </CardContent>
     </Card>
@@ -593,10 +773,24 @@ function Kpi({ label, value, sub, tone }: { label: string; value: string; sub?: 
 }
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <div className="pt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{children}</div>;
+  return (
+    <div className="pt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      {children}
+    </div>
+  );
 }
 
-function Line({ label, value, strong, onClick }: { label: string; value: string; strong?: boolean; onClick?: () => void }) {
+function Line({
+  label,
+  value,
+  strong,
+  onClick,
+}: {
+  label: string;
+  value: string;
+  strong?: boolean;
+  onClick?: () => void;
+}) {
   const cls = `flex flex-wrap items-baseline justify-between gap-2 rounded-md px-2 py-2.5 text-sm ${strong ? "font-semibold" : ""} ${onClick ? "cursor-pointer hover:bg-muted/50" : ""}`;
   return (
     <div className={cls} onClick={onClick}>
