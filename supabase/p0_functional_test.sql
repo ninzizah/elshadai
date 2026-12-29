@@ -52,7 +52,9 @@ BEGIN
 
   -- 4. trigger-based repost (UPDATE) must reverse old entry, not delete it
   v_count_before := (SELECT count(*) FROM public.journal_entries WHERE business_id = v_biz);
+  EXECUTE 'SET LOCAL ROLE postgres';
   UPDATE public.expenses SET amount = 200.00 WHERE id = v_exp;
+  EXECUTE 'SET LOCAL ROLE authenticated';
 
   SELECT reversed_at INTO v_old_reversed FROM public.journal_entries WHERE id = v_entry;
   IF v_old_reversed IS NULL THEN RAISE EXCEPTION 'FAIL: original entry not reversed on repost'; END IF;
