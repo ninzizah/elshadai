@@ -434,7 +434,9 @@
       "stockHint": "Ibyari mu bubiko ku iherezo ry'uwo munsi.",
       "viewStock": "Reba ububiko",
       "hideStock": "Hisha ububiko"
-    }
+    },
+    "saveSnapshot": "Bika iyi raporo",
+    "snapshotHint": "Raporo zibitswe zigumana igihe n’imibare kugira ngo uzisubiremo nyuma."
   },
   "history": {
     "title": "Amateka y'ibyakozwe",

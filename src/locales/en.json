@@ -434,7 +434,9 @@
       "stockHint": "What the business held at the end of that day.",
       "viewStock": "View stock",
       "hideStock": "Hide stock"
-    }
+    },
+    "saveSnapshot": "Save this report",
+    "snapshotHint": "Saved reports keep the period and totals so you can look them up later."
   },
   "history": {
     "title": "Transaction history",

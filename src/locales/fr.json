@@ -434,7 +434,9 @@
       "stockHint": "Ce que l'entreprise détenait à la fin de cette journée.",
       "viewStock": "Voir le stock",
       "hideStock": "Masquer le stock"
-    }
+    },
+    "saveSnapshot": "Enregistrer ce rapport",
+    "snapshotHint": "Les rapports enregistrés conservent la période et les totaux pour consultation ultérieure."
   },
   "history": {
     "title": "Historique des transactions",

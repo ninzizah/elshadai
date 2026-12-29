@@ -434,7 +434,9 @@
       "stockHint": "Kilichokuwepo mwishoni mwa siku hiyo.",
       "viewStock": "Ona bidhaa",
       "hideStock": "Ficha bidhaa"
-    }
+    },
+    "saveSnapshot": "Hifadhi ripoti hii",
+    "snapshotHint": "Ripoti zilizohifadhiwa huhifadhi kipindi na jumla ili uziangalie baadaye."
   },
   "history": {
     "title": "Historia ya miamala",
