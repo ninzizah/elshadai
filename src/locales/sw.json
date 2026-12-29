@@ -453,7 +453,12 @@
       "transfer": "Uhamisho",
       "staff": "Wafanyakazi",
       "day_close": "Kufunga siku"
-    }
+    },
+    "search": "Tafuta historia",
+    "from": "Kuanzia",
+    "to": "Hadi",
+    "loadMore": "Onyesha zaidi",
+    "showing": "Inaonyesha {{count}} kati ya {{total}}"
   },
   "settings": {
     "title": "Mipangilio",
@@ -643,7 +648,12 @@
       "created": "Imeundwa",
       "edited": "Imehaririwa",
       "updated": "Imesasishwa",
-      "deleted": "Imefutwa"
+      "deleted": "Imefutwa",
+      "reversed": "Imerejeshwa",
+      "reposted": "Imechapishwa tena",
+      "corrected": "Imerekebishwa",
+      "set": "Imewekwa",
+      "voided": "Imebatilishwa"
     },
     "entities": {
       "sale": "Mauzo",
@@ -652,8 +662,18 @@
       "staff": "Mfanyakazi",
       "product": "Bidhaa",
       "expense": "Gharama",
-      "customer": "Mteja"
-    }
+      "customer": "Mteja",
+      "journal_entry": "Kumbukumbu ya hesabu",
+      "opening_balance": "Salio la mwanzo",
+      "student_payment": "Malipo ya mwanafunzi"
+    },
+    "allActions": "Vitendo vyote",
+    "allTypes": "Aina zote",
+    "from": "Kuanzia",
+    "to": "Hadi",
+    "loadMore": "Onyesha zaidi",
+    "showing": "Inaonyesha {{count}} kati ya {{total}}",
+    "entityId": "ID ya rekodi"
   },
   "accounts": {
     "title": "Akaunti za malipo",

@@ -453,7 +453,12 @@
       "transfer": "Transfer",
       "staff": "Staff",
       "day_close": "Day close"
-    }
+    },
+    "search": "Search history",
+    "from": "From",
+    "to": "To",
+    "loadMore": "Load more",
+    "showing": "Showing {{count}} of {{total}}"
   },
   "settings": {
     "title": "Settings",
@@ -679,7 +684,12 @@
       "created": "Created",
       "edited": "Edited",
       "updated": "Updated",
-      "deleted": "Deleted"
+      "deleted": "Deleted",
+      "reversed": "Reversed",
+      "reposted": "Reposted",
+      "corrected": "Corrected",
+      "set": "Set",
+      "voided": "Voided"
     },
     "entities": {
       "sale": "Sale",
@@ -688,8 +698,18 @@
       "staff": "Staff",
       "product": "Product",
       "expense": "Expense",
-      "customer": "Customer"
-    }
+      "customer": "Customer",
+      "journal_entry": "Journal entry",
+      "opening_balance": "Opening balance",
+      "student_payment": "Student payment"
+    },
+    "allActions": "All actions",
+    "allTypes": "All record types",
+    "from": "From",
+    "to": "To",
+    "loadMore": "Load more",
+    "showing": "Showing {{count}} of {{total}}",
+    "entityId": "Record ID"
   },
   "accounts": {
     "title": "Payment accounts",

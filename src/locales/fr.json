@@ -453,7 +453,12 @@
       "transfer": "Transfert",
       "staff": "Personnel",
       "day_close": "Clôture du jour"
-    }
+    },
+    "search": "Rechercher",
+    "from": "Du",
+    "to": "Au",
+    "loadMore": "Afficher plus",
+    "showing": "Affichage {{count}} sur {{total}}"
   },
   "settings": {
     "title": "Paramètres",
@@ -643,7 +648,12 @@
       "created": "Créé",
       "edited": "Modifié",
       "updated": "Mis à jour",
-      "deleted": "Supprimé"
+      "deleted": "Supprimé",
+      "reversed": "Annulé (contre-passation)",
+      "reposted": "Recomptabilisé",
+      "corrected": "Corrigé",
+      "set": "Défini",
+      "voided": "Annulé"
     },
     "entities": {
       "sale": "Vente",
@@ -652,8 +662,18 @@
       "staff": "Personnel",
       "product": "Produit",
       "expense": "Dépense",
-      "customer": "Client"
-    }
+      "customer": "Client",
+      "journal_entry": "Écriture comptable",
+      "opening_balance": "Solde d'ouverture",
+      "student_payment": "Paiement étudiant"
+    },
+    "allActions": "Toutes les actions",
+    "allTypes": "Tous les types",
+    "from": "Du",
+    "to": "Au",
+    "loadMore": "Afficher plus",
+    "showing": "Affichage {{count}} sur {{total}}",
+    "entityId": "ID"
   },
   "accounts": {
     "title": "Comptes de paiement",

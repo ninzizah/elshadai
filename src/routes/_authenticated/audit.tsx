@@ -5,15 +5,29 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { useMemo, useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useEffect, useMemo, useState } from "react";
 
 export const Route = createFileRoute("/_authenticated/audit")({
   head: () => ({
     meta: [
       { title: "Audit trail — Elshadai" },
-      { name: "description", content: "See who changed what in your business, when it happened and why." },
+      {
+        name: "description",
+        content: "See who changed what in your business, when it happened and why.",
+      },
       { property: "og:title", content: "Audit trail — Elshadai" },
-      { property: "og:description", content: "See who changed what in your business, when it happened and why." },
+      {
+        property: "og:description",
+        content: "See who changed what in your business, when it happened and why.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -21,31 +35,65 @@ export const Route = createFileRoute("/_authenticated/audit")({
   component: AuditPage,
 });
 
+const PAGE_SIZE = 50;
+
 function AuditPage() {
   const { t } = useTranslation();
   const [search, setSearch] = useState("");
+  const [action, setAction] = useState("all");
+  const [entityType, setEntityType] = useState("all");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [page, setPage] = useState(0);
+
+  useEffect(() => {
+    setPage(0);
+  }, [search, action, entityType, from, to]);
 
   const entries = useQuery({
-    queryKey: ["audit-log"],
+    queryKey: ["audit-log", { search, action, entityType, from, to, page }],
     queryFn: async () => {
-      const { data, error } = await supabase
+      let q = supabase
         .from("audit_log")
-        .select("*")
+        .select("*", { count: "exact" })
         .order("created_at", { ascending: false })
-        .limit(200);
+        .range(0, (page + 1) * PAGE_SIZE - 1);
+      if (action !== "all") q = q.eq("action", action);
+      if (entityType !== "all") q = q.eq("entity_type", entityType);
+      if (from) q = q.gte("created_at", `${from}T00:00:00`);
+      if (to) q = q.lte("created_at", `${to}T23:59:59.999`);
+      const term = search.trim();
+      if (term) {
+        const safe = term.replace(/[%_,()]/g, " ").trim();
+        if (safe)
+          q = q.or(
+            `actor_name.ilike.%${safe}%,entity_type.ilike.%${safe}%,action.ilike.%${safe}%,reason.ilike.%${safe}%`,
+          );
+      }
+      const { data, error, count } = await q;
       if (error) throw error;
-      return data ?? [];
+      return { rows: data ?? [], count: count ?? 0 };
     },
   });
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    const rows = entries.data ?? [];
-    if (!q) return rows;
-    return rows.filter((r: any) =>
-      [r.actor_name, r.entity_type, r.action, r.reason].some((v) => (v ?? "").toLowerCase().includes(q)),
-    );
-  }, [entries.data, search]);
+  const rows = entries.data?.rows ?? [];
+  const total = entries.data?.count ?? 0;
+  const hasMore = rows.length < total;
+
+  const actions = useMemo(() => {
+    const set = new Set<string>();
+    for (const r of rows as Array<{ action?: string | null }>) if (r.action) set.add(r.action);
+    if (action !== "all") set.add(action);
+    return Array.from(set).sort();
+  }, [rows, action]);
+
+  const entityTypes = useMemo(() => {
+    const set = new Set<string>();
+    for (const r of rows as Array<{ entity_type?: string | null }>)
+      if (r.entity_type) set.add(r.entity_type);
+    if (entityType !== "all") set.add(entityType);
+    return Array.from(set).sort();
+  }, [rows, entityType]);
 
   function label(prefix: string, key: string | null) {
     if (!key) return "—";
@@ -60,56 +108,126 @@ function AuditPage() {
         <p className="text-sm text-muted-foreground">{t("audit.subtitle")}</p>
       </div>
 
-      <Input
-        placeholder={t("audit.search")}
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        className="max-w-sm"
-      />
+      <div className="flex flex-wrap gap-2">
+        <Input
+          placeholder={t("audit.search")}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="max-w-sm"
+        />
+        <Select value={action} onValueChange={setAction}>
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder={t("audit.action")} />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">{t("audit.allActions")}</SelectItem>
+            {actions.map((a) => (
+              <SelectItem key={a} value={a}>
+                {label("actions", a)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select value={entityType} onValueChange={setEntityType}>
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder={t("audit.entity")} />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">{t("audit.allTypes")}</SelectItem>
+            {entityTypes.map((v) => (
+              <SelectItem key={v} value={v}>
+                {label("entities", v)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Input
+          type="date"
+          value={from}
+          onChange={(e) => setFrom(e.target.value)}
+          className="w-[160px]"
+          aria-label={t("audit.from")}
+        />
+        <Input
+          type="date"
+          value={to}
+          onChange={(e) => setTo(e.target.value)}
+          className="w-[160px]"
+          aria-label={t("audit.to")}
+        />
+      </div>
 
       <Card>
-        <CardHeader><CardTitle className="text-base">{t("audit.title")}</CardTitle></CardHeader>
+        <CardHeader className="flex-row items-center justify-between gap-2 space-y-0">
+          <CardTitle className="text-base">{t("audit.title")}</CardTitle>
+          <span className="text-xs text-muted-foreground">
+            {t("audit.showing", { count: rows.length, total })}
+          </span>
+        </CardHeader>
         <CardContent>
-          {filtered.length === 0 ? (
+          {rows.length === 0 ? (
             <div className="text-sm text-muted-foreground">{t("audit.empty")}</div>
           ) : (
-            <ul className="space-y-3">
-              {filtered.map((r: any) => (
-                <li key={r.id} className="rounded border p-3 text-sm">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <Badge variant="secondary">{label("entities", r.entity_type)}</Badge>
-                      <span className="font-medium">{label("actions", r.action)}</span>
+            <div className="space-y-3">
+              <ul className="space-y-3">
+                {rows.map((r) => (
+                  <li key={r.id} className="rounded border p-3 text-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <Badge variant="secondary">{label("entities", r.entity_type)}</Badge>
+                        <span className="font-medium">{label("actions", r.action)}</span>
+                      </div>
+                      <span className="text-xs text-muted-foreground">
+                        {new Date(r.created_at).toLocaleString()}
+                      </span>
                     </div>
-                    <span className="text-xs text-muted-foreground">{new Date(r.created_at).toLocaleString()}</span>
-                  </div>
-                  <div className="mt-1 text-xs text-muted-foreground">
-                    {t("audit.who")}: {r.actor_name || "—"}
-                  </div>
-                  {r.reason && (
-                    <div className="mt-1 text-xs">
-                      <span className="text-muted-foreground">{t("audit.why")}: </span>{r.reason}
+                    <div className="mt-1 text-xs text-muted-foreground">
+                      {t("audit.who")}: {r.actor_name || "—"}
+                      {r.entity_id ? (
+                        <span className="ml-2">
+                          {t("audit.entityId")}: <span className="font-mono">{r.entity_id}</span>
+                        </span>
+                      ) : null}
                     </div>
-                  )}
-                  {(r.before_data || r.after_data) && (
-                    <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                      {r.before_data && (
-                        <div className="rounded bg-muted/50 p-2 text-[11px]">
-                          <div className="mb-1 font-medium">{t("audit.before")}</div>
-                          <pre className="whitespace-pre-wrap break-words">{JSON.stringify(r.before_data, null, 1)}</pre>
-                        </div>
-                      )}
-                      {r.after_data && (
-                        <div className="rounded bg-muted/50 p-2 text-[11px]">
-                          <div className="mb-1 font-medium">{t("audit.after")}</div>
-                          <pre className="whitespace-pre-wrap break-words">{JSON.stringify(r.after_data, null, 1)}</pre>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
+                    {r.reason && (
+                      <div className="mt-1 text-xs">
+                        <span className="text-muted-foreground">{t("audit.why")}: </span>
+                        {r.reason}
+                      </div>
+                    )}
+                    {(r.before_data || r.after_data) && (
+                      <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                        {r.before_data && (
+                          <div className="rounded bg-muted/50 p-2 text-[11px]">
+                            <div className="mb-1 font-medium">{t("audit.before")}</div>
+                            <pre className="whitespace-pre-wrap break-words">
+                              {JSON.stringify(r.before_data, null, 1)}
+                            </pre>
+                          </div>
+                        )}
+                        {r.after_data && (
+                          <div className="rounded bg-muted/50 p-2 text-[11px]">
+                            <div className="mb-1 font-medium">{t("audit.after")}</div>
+                            <pre className="whitespace-pre-wrap break-words">
+                              {JSON.stringify(r.after_data, null, 1)}
+                            </pre>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              {hasMore && (
+                <Button
+                  variant="outline"
+                  onClick={() => setPage((p) => p + 1)}
+                  disabled={entries.isFetching}
+                >
+                  {entries.isFetching ? t("common.loading") : t("audit.loadMore")}
+                </Button>
+              )}
+            </div>
           )}
         </CardContent>
       </Card>

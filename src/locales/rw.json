@@ -453,7 +453,12 @@
       "transfer": "Kwimura",
       "staff": "Abakozi",
       "day_close": "Gusoza umunsi"
-    }
+    },
+    "search": "Shakisha amateka",
+    "from": "Kuva",
+    "to": "Kugeza",
+    "loadMore": "Reba ibindi",
+    "showing": "Byerekanywe {{count}} kuri {{total}}"
   },
   "settings": {
     "title": "Igenamiterere",
@@ -643,7 +648,12 @@
       "created": "Byaremwe",
       "edited": "Byahinduwe",
       "updated": "Byavuguruwe",
-      "deleted": "Byasibwe"
+      "deleted": "Byasibwe",
+      "reversed": "Byasubijweyo",
+      "reposted": "Byongeye kwandikwa",
+      "corrected": "Byakosowe",
+      "set": "Byashyizweho",
+      "voided": "Byahagaritswe"
     },
     "entities": {
       "sale": "Igurisha",
@@ -652,8 +662,18 @@
       "staff": "Umukozi",
       "product": "Igicuruzwa",
       "expense": "Ikiguzi",
-      "customer": "Umukiriya"
-    }
+      "customer": "Umukiriya",
+      "journal_entry": "Inyandiko y'ibaruramari",
+      "opening_balance": "Umubare w'intangiriro",
+      "student_payment": "Kwishyura kw'umunyeshuri"
+    },
+    "allActions": "Ibikorwa byose",
+    "allTypes": "Ubwoko bwose",
+    "from": "Kuva",
+    "to": "Kugeza",
+    "loadMore": "Reba ibindi",
+    "showing": "Byerekanywe {{count}} kuri {{total}}",
+    "entityId": "ID y'inyandiko"
   },
   "accounts": {
     "title": "Konti z'ubwishyu",
