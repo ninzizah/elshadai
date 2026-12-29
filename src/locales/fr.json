@@ -675,7 +675,9 @@
     "to": "Au",
     "loadMore": "Afficher plus",
     "showing": "Affichage {{count}} sur {{total}}",
-    "entityId": "ID"
+    "entityId": "ID",
+    "exportCsv": "Exporter CSV",
+    "exported": "{{count}} lignes exportées"
   },
   "accounts": {
     "title": "Comptes de paiement",

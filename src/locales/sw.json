@@ -675,7 +675,9 @@
     "to": "Hadi",
     "loadMore": "Onyesha zaidi",
     "showing": "Inaonyesha {{count}} kati ya {{total}}",
-    "entityId": "ID ya rekodi"
+    "entityId": "ID ya rekodi",
+    "exportCsv": "Hamisha CSV",
+    "exported": "Safu {{count}} zimehamishwa"
   },
   "accounts": {
     "title": "Akaunti za malipo",

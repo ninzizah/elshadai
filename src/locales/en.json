@@ -711,7 +711,9 @@
     "to": "To",
     "loadMore": "Load more",
     "showing": "Showing {{count}} of {{total}}",
-    "entityId": "Record ID"
+    "entityId": "Record ID",
+    "exportCsv": "Export CSV",
+    "exported": "Exported {{count}} rows"
   },
   "accounts": {
     "title": "Payment accounts",

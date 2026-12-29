@@ -14,6 +14,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useEffect, useMemo, useState } from "react";
+import { Download } from "lucide-react";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/audit")({
   head: () => ({
@@ -76,9 +78,79 @@ function AuditPage() {
     },
   });
 
-  const rows = entries.data?.rows ?? [];
+  const rows = useMemo(() => entries.data?.rows ?? [], [entries.data]);
   const total = entries.data?.count ?? 0;
   const hasMore = rows.length < total;
+  const [exporting, setExporting] = useState(false);
+
+  async function exportCsv() {
+    setExporting(true);
+    try {
+      const all: Array<Record<string, unknown>> = [];
+      const pageSize = 1000;
+      for (let fromRow = 0; fromRow < 20000; fromRow += pageSize) {
+        let q = supabase
+          .from("audit_log")
+          .select(
+            "created_at,actor_name,action,entity_type,entity_id,reason,before_data,after_data",
+            { count: "exact" },
+          )
+          .order("created_at", { ascending: false })
+          .range(fromRow, fromRow + pageSize - 1);
+        if (action !== "all") q = q.eq("action", action);
+        if (entityType !== "all") q = q.eq("entity_type", entityType);
+        if (from) q = q.gte("created_at", `${from}T00:00:00`);
+        if (to) q = q.lte("created_at", `${to}T23:59:59.999`);
+        const term = search.trim();
+        if (term) {
+          const safe = term.replace(/[%_,()]/g, " ").trim();
+          if (safe)
+            q = q.or(
+              `actor_name.ilike.%${safe}%,entity_type.ilike.%${safe}%,action.ilike.%${safe}%,reason.ilike.%${safe}%`,
+            );
+        }
+        const { data, error, count } = await q;
+        if (error) throw error;
+        const chunk = (data ?? []) as Array<Record<string, unknown>>;
+        all.push(...chunk);
+        if (all.length >= (count ?? 0) || chunk.length < pageSize) break;
+      }
+      const header = [
+        "created_at",
+        "actor_name",
+        "action",
+        "entity_type",
+        "entity_id",
+        "reason",
+        "before_data",
+        "after_data",
+      ];
+      const esc = (v: unknown) => {
+        const s = v == null ? "" : typeof v === "string" ? v : JSON.stringify(v);
+        return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const lines = [
+        `# Audit evidence export`,
+        `# Exported at: ${new Date().toISOString()}`,
+        `# Filters: action=${action}, entity_type=${entityType}, from=${from || "-"}, to=${to || "-"}, search=${search || "-"}`,
+        `# Rows: ${all.length}`,
+        header.join(","),
+        ...all.map((r) => header.map((k) => esc(r[k])).join(",")),
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `audit-evidence-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast.success(t("audit.exported", { count: all.length }));
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : t("common.error"));
+    } finally {
+      setExporting(false);
+    }
+  }
 
   const actions = useMemo(() => {
     const set = new Set<string>();
@@ -160,9 +232,15 @@ function AuditPage() {
       <Card>
         <CardHeader className="flex-row items-center justify-between gap-2 space-y-0">
           <CardTitle className="text-base">{t("audit.title")}</CardTitle>
-          <span className="text-xs text-muted-foreground">
-            {t("audit.showing", { count: rows.length, total })}
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-muted-foreground">
+              {t("audit.showing", { count: rows.length, total })}
+            </span>
+            <Button variant="outline" size="sm" onClick={exportCsv} disabled={exporting}>
+              <Download className="mr-2 h-4 w-4" />
+              {exporting ? t("common.loading") : t("audit.exportCsv")}
+            </Button>
+          </div>
         </CardHeader>
         <CardContent>
           {rows.length === 0 ? (

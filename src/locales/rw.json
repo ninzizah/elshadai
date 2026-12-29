@@ -675,7 +675,9 @@
     "to": "Kugeza",
     "loadMore": "Reba ibindi",
     "showing": "Byerekanywe {{count}} kuri {{total}}",
-    "entityId": "ID y'inyandiko"
+    "entityId": "ID y'inyandiko",
+    "exportCsv": "Sohora CSV",
+    "exported": "Imirongo {{count}} yasohowe"
   },
   "accounts": {
     "title": "Konti z'ubwishyu",
