@@ -1187,7 +1187,13 @@
     "movements": "Mouvements d'argent",
     "moneyIn": "Total entré",
     "moneyOut": "Total sorti",
-    "cashCheckLabel": "Concorde avec vos comptes d'argent"
+    "cashCheckLabel": "Concorde avec vos comptes d'argent",
+    "coverageTitle": "Contrôle de couverture",
+    "coverageHint": "Compare les écritures comptables aux enregistrements d’audit par type de source. Une audit manquant signifie qu’une écriture active n’a pas de ligne d’audit correspondante.",
+    "coverageActive": "Écritures actives",
+    "coverageReversed": "Contrepassées",
+    "coverageAudit": "Lignes d’audit",
+    "coverageMissing": "Audit manquant"
   },
   "opening": {
     "title": "Établissons votre position de départ",

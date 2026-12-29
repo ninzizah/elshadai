@@ -1188,7 +1188,13 @@
     "movements": "Fedha zilizotembea",
     "moneyIn": "Jumla iliyoingia",
     "moneyOut": "Jumla iliyotoka",
-    "cashCheckLabel": "Inalingana na akaunti zako za fedha"
+    "cashCheckLabel": "Inalingana na akaunti zako za fedha",
+    "coverageTitle": "Ukaguzi wa ufunikaji",
+    "coverageHint": "Inalinganisha kumbukumbu za hesabu na rekodi za ukaguzi kwa aina ya chanzo. Ukaguzi unaokosekana una maana kumbukumbu hai haina safu ya ukaguzi.",
+    "coverageActive": "Kumbukumbu hai",
+    "coverageReversed": "Zilizorejeshwa",
+    "coverageAudit": "Safu za ukaguzi",
+    "coverageMissing": "Ukaguzi unaokosekana"
   },
   "opening": {
     "title": "Tuweke hali yako ya kuanzia",

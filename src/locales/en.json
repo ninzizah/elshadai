@@ -1187,7 +1187,13 @@
     "movements": "Money that moved",
     "moneyIn": "Total money in",
     "moneyOut": "Total money out",
-    "cashCheckLabel": "Agrees with your money accounts"
+    "cashCheckLabel": "Agrees with your money accounts",
+    "coverageTitle": "Coverage check",
+    "coverageHint": "Compares journal entries with audit records by source type. Missing audit means an active journal has no matching audit row.",
+    "coverageActive": "Active journals",
+    "coverageReversed": "Reversed/reversal",
+    "coverageAudit": "Audit rows",
+    "coverageMissing": "Missing audit"
   },
   "opening": {
     "title": "Let's establish your starting position",

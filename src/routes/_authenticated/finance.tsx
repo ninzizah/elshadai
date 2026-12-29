@@ -71,6 +71,14 @@ type CashPosition = {
   accounts_total: number;
 };
 
+type CoverageRow = {
+  source_type: string;
+  active_journals: number;
+  reversed_journals: number;
+  audit_rows: number;
+  journals_missing_audit: number;
+};
+
 // The generated types do not know about the new accounting routines yet.
 const rpc = (name: string, args: Record<string, unknown>) =>
   (
@@ -185,6 +193,16 @@ function Finance() {
           credit: number;
         }[]) ?? []
       );
+    },
+  });
+
+  const coverage = useQuery({
+    queryKey: ["finance-coverage"],
+    enabled: isOwner,
+    queryFn: async () => {
+      const { data, error } = await rpc("finance_coverage_check", {});
+      if (error) throw new Error(error.message);
+      return (data as CoverageRow[]) ?? [];
     },
   });
 
@@ -357,7 +375,47 @@ function Finance() {
         </TabsList>
 
         {/* ---------- Journal ---------- */}
-        <TabsContent value="journal" className="mt-4">
+        <TabsContent value="journal" className="mt-4 space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">{t("finance.coverageTitle")}</CardTitle>
+              <p className="text-sm text-muted-foreground">{t("finance.coverageHint")}</p>
+            </CardHeader>
+            <CardContent className="space-y-2 text-sm">
+              {(coverage.data ?? []).length === 0 ? (
+                <div className="text-muted-foreground">{t("common.empty")}</div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b text-muted-foreground">
+                        <th className="py-2 pr-3">{t("audit.entity")}</th>
+                        <th className="py-2 pr-3">{t("finance.coverageActive")}</th>
+                        <th className="py-2 pr-3">{t("finance.coverageReversed")}</th>
+                        <th className="py-2 pr-3">{t("finance.coverageAudit")}</th>
+                        <th className="py-2">{t("finance.coverageMissing")}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(coverage.data ?? []).map((r) => (
+                        <tr key={r.source_type} className="border-b last:border-0">
+                          <td className="py-2 pr-3 font-medium">{r.source_type}</td>
+                          <td className="py-2 pr-3">{r.active_journals}</td>
+                          <td className="py-2 pr-3">{r.reversed_journals}</td>
+                          <td className="py-2 pr-3">{r.audit_rows}</td>
+                          <td
+                            className={`py-2 ${Number(r.journals_missing_audit) > 0 ? "font-semibold text-destructive" : ""}`}
+                          >
+                            {r.journals_missing_audit}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </CardContent>
+          </Card>
           <Card>
             <CardHeader>
               <CardTitle className="text-base">{t("finance.journal")}</CardTitle>
@@ -666,7 +724,47 @@ function Finance() {
         </TabsContent>
 
         {/* ---------- Journal ---------- */}
-        <TabsContent value="journal" className="mt-4">
+        <TabsContent value="journal" className="mt-4 space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">{t("finance.coverageTitle")}</CardTitle>
+              <p className="text-sm text-muted-foreground">{t("finance.coverageHint")}</p>
+            </CardHeader>
+            <CardContent className="space-y-2 text-sm">
+              {(coverage.data ?? []).length === 0 ? (
+                <div className="text-muted-foreground">{t("common.empty")}</div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b text-muted-foreground">
+                        <th className="py-2 pr-3">{t("audit.entity")}</th>
+                        <th className="py-2 pr-3">{t("finance.coverageActive")}</th>
+                        <th className="py-2 pr-3">{t("finance.coverageReversed")}</th>
+                        <th className="py-2 pr-3">{t("finance.coverageAudit")}</th>
+                        <th className="py-2">{t("finance.coverageMissing")}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(coverage.data ?? []).map((r) => (
+                        <tr key={r.source_type} className="border-b last:border-0">
+                          <td className="py-2 pr-3 font-medium">{r.source_type}</td>
+                          <td className="py-2 pr-3">{r.active_journals}</td>
+                          <td className="py-2 pr-3">{r.reversed_journals}</td>
+                          <td className="py-2 pr-3">{r.audit_rows}</td>
+                          <td
+                            className={`py-2 ${Number(r.journals_missing_audit) > 0 ? "font-semibold text-destructive" : ""}`}
+                          >
+                            {r.journals_missing_audit}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </CardContent>
+          </Card>
           <Card>
             <CardHeader>
               <CardTitle className="text-base">{t("finance.journal")}</CardTitle>

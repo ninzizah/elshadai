@@ -1187,7 +1187,13 @@
     "movements": "Amafaranga yagiye ajya n'aza",
     "moneyIn": "Yinjiye yose",
     "moneyOut": "Yasohotse yose",
-    "cashCheckLabel": "Bihura na konti z'amafaranga"
+    "cashCheckLabel": "Bihura na konti z'amafaranga",
+    "coverageTitle": "Igenzura ry’inyandiko",
+    "coverageHint": "Igereranya inyandiko z’ibaruramari n’iza audit ukurikije ubwoko. Igaragaza aho inyandiko ikora idafite audit ihuye.",
+    "coverageActive": "Inyandiko zikora",
+    "coverageReversed": "Zasubijwe",
+    "coverageAudit": "Imirongo ya audit",
+    "coverageMissing": "Audit ibura"
   },
   "opening": {
     "title": "Reka dushyireho aho ubucuruzi bwatangiriye",
