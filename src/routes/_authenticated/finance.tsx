@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useBusiness } from "@/hooks/useBusiness";
 import { useMe } from "@/hooks/useDepartments";
@@ -13,6 +13,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { Input } from "@/components/ui/input";
 import { FileDown, Lock } from "lucide-react";
 import { jsPDF } from "jspdf";
+import { toast } from "sonner";
 import autoTable from "jspdf-autotable";
 import { StartingPosition } from "@/components/starting-position";
 import { FinancialHealth } from "@/components/financial-health";
@@ -112,8 +113,10 @@ function Finance() {
   const { t } = useTranslation();
   const { data: business } = useBusiness();
   const { data: me } = useMe();
+  const qc = useQueryClient();
   const currency = business?.currency ?? "RWF";
   const [period, setPeriod] = useState<Period>("month");
+  const [periodReason, setPeriodReason] = useState("");
   const [asOf, setAsOf] = useState(isoDay(new Date()));
   const [ledgerAccount, setLedgerAccount] = useState<TbRow | null>(null);
 
@@ -205,6 +208,72 @@ function Finance() {
       return (data as CoverageRow[]) ?? [];
     },
   });
+
+  const periods = useQuery({
+    queryKey: ["accounting-periods"],
+    enabled: isOwner,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("accounting_periods")
+        .select(
+          "id,period_start,period_end,status,closed_at,closed_reason,reopened_at,reopen_reason",
+        )
+        .order("period_start", { ascending: false })
+        .limit(24);
+      if (error) throw error;
+      return (data ?? []) as Array<{
+        id: string;
+        period_start: string;
+        period_end: string;
+        status: string;
+        closed_at: string | null;
+        closed_reason: string | null;
+        reopened_at: string | null;
+        reopen_reason: string | null;
+      }>;
+    },
+  });
+
+  async function closePeriod() {
+    if (!from || !to) {
+      toast.error(t("finance.periodRangeNeeded"));
+      return;
+    }
+    const { error } = await rpc("close_accounting_period", {
+      p_start: from,
+      p_end: to,
+      p_reason: periodReason || null,
+    });
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success(t("finance.periodClosed"));
+    setPeriodReason("");
+    await qc.invalidateQueries({ queryKey: ["accounting-periods"] });
+  }
+  async function reopenPeriod() {
+    if (!from || !to) {
+      toast.error(t("finance.periodRangeNeeded"));
+      return;
+    }
+    if (!periodReason.trim()) {
+      toast.error(t("finance.periodReasonNeeded"));
+      return;
+    }
+    const { error } = await rpc("reopen_accounting_period", {
+      p_start: from,
+      p_end: to,
+      p_reason: periodReason.trim(),
+    });
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success(t("finance.periodReopened"));
+    setPeriodReason("");
+    await qc.invalidateQueries({ queryKey: ["accounting-periods"] });
+  }
 
   const income = useMemo(() => {
     const rows = periodTb.data ?? [];
@@ -343,6 +412,51 @@ function Finance() {
           <TabsTrigger value="all">{t("finance.allTime")}</TabsTrigger>
         </TabsList>
       </Tabs>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">{t("finance.periodControlTitle")}</CardTitle>
+          <p className="text-sm text-muted-foreground">{t("finance.periodControlHint")}</p>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <div className="flex flex-wrap items-end gap-2">
+            <Input
+              value={periodReason}
+              onChange={(e) => setPeriodReason(e.target.value)}
+              placeholder={t("finance.periodReason")}
+              className="max-w-md"
+            />
+            <Button size="sm" variant="outline" onClick={closePeriod} disabled={!from || !to}>
+              {t("finance.closePeriod")}
+            </Button>
+            <Button size="sm" variant="outline" onClick={reopenPeriod} disabled={!from || !to}>
+              {t("finance.reopenPeriod")}
+            </Button>
+          </div>
+          <div className="space-y-1 text-xs">
+            {(periods.data ?? []).length === 0 ? (
+              <div className="text-muted-foreground">{t("finance.noPeriods")}</div>
+            ) : (
+              (periods.data ?? []).map((p) => (
+                <div
+                  key={p.id}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded border px-2 py-1.5"
+                >
+                  <span className="font-medium">
+                    {p.period_start} → {p.period_end}
+                  </span>
+                  <span className={p.status === "closed" ? "text-destructive" : "text-emerald-600"}>
+                    {p.status === "closed" ? t("finance.statusClosed") : t("finance.statusOpen")}
+                  </span>
+                  <span className="text-muted-foreground">
+                    {p.status === "closed" ? p.closed_reason || "—" : p.reopen_reason || "—"}
+                  </span>
+                </div>
+              ))
+            )}
+          </div>
+        </CardContent>
+      </Card>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Kpi label={t("finance.revenue")} value={formatCurrency(income.revenueTotal, currency)} />

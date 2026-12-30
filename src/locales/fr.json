@@ -1193,7 +1193,19 @@
     "coverageActive": "Écritures actives",
     "coverageReversed": "Contrepassées",
     "coverageAudit": "Lignes d’audit",
-    "coverageMissing": "Audit manquant"
+    "coverageMissing": "Audit manquant",
+    "periodControlTitle": "Verrouillage de période",
+    "periodControlHint": "Clôturez une période déclarée pour bloquer les modifications rétroactives. La réouverture exige un motif et est enregistrée.",
+    "periodReason": "Motif (obligatoire pour rouvrir)",
+    "closePeriod": "Clôturer la période",
+    "reopenPeriod": "Rouvrir la période",
+    "periodClosed": "Période clôturée",
+    "periodReopened": "Période rouverte",
+    "periodRangeNeeded": "Sélectionnez d’abord une période précise",
+    "periodReasonNeeded": "Un motif est requis pour rouvrir",
+    "noPeriods": "Aucune période clôturée",
+    "statusClosed": "Clôturée",
+    "statusOpen": "Ouverte"
   },
   "opening": {
     "title": "Établissons votre position de départ",

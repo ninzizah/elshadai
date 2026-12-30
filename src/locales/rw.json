@@ -1193,7 +1193,19 @@
     "coverageActive": "Inyandiko zikora",
     "coverageReversed": "Zasubijwe",
     "coverageAudit": "Imirongo ya audit",
-    "coverageMissing": "Audit ibura"
+    "coverageMissing": "Audit ibura",
+    "periodControlTitle": "Gufunga igihe",
+    "periodControlHint": "Funga igihe cyaraporo ryarangiye kugira ngo hagabanywe impinduka zisubira inyuma. Gufungura bisaba impamvu kandi birandikwa.",
+    "periodReason": "Impamvu (isabwa gufungura)",
+    "closePeriod": "Funga igihe",
+    "reopenPeriod": "Fungura igihe",
+    "periodClosed": "Igihe cyafunzwe",
+    "periodReopened": "Igihe cyafunguwe",
+    "periodRangeNeeded": "Banza uhitemo igihe runaka",
+    "periodReasonNeeded": "Impamvu irakenewe kugira ngo ufungure",
+    "noPeriods": "Nta bihe byafunzwe",
+    "statusClosed": "Cyafunzwe",
+    "statusOpen": "Gifunguye"
   },
   "opening": {
     "title": "Reka dushyireho aho ubucuruzi bwatangiriye",

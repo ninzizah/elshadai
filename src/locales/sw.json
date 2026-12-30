@@ -1194,7 +1194,19 @@
     "coverageActive": "Kumbukumbu hai",
     "coverageReversed": "Zilizorejeshwa",
     "coverageAudit": "Safu za ukaguzi",
-    "coverageMissing": "Ukaguzi unaokosekana"
+    "coverageMissing": "Ukaguzi unaokosekana",
+    "periodControlTitle": "Kufunga kipindi",
+    "periodControlHint": "Funga kipindi kilichoripotiwa ili kuzuia mabadiliko ya tarehe za nyuma. Kufungua upya kunahitaji sababu na hurekodiwa.",
+    "periodReason": "Sababu (inahitajika kufungua upya)",
+    "closePeriod": "Funga kipindi",
+    "reopenPeriod": "Fungua kipindi",
+    "periodClosed": "Kipindi kimefungwa",
+    "periodReopened": "Kipindi kimefunguliwa",
+    "periodRangeNeeded": "Chagua kipindi maalum kwanza",
+    "periodReasonNeeded": "Sababu inahitajika kufungua upya",
+    "noPeriods": "Hakuna vipindi vilivyofungwa",
+    "statusClosed": "Kimefungwa",
+    "statusOpen": "Wazi"
   },
   "opening": {
     "title": "Tuweke hali yako ya kuanzia",

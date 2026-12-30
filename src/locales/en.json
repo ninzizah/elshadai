@@ -1193,7 +1193,19 @@
     "coverageActive": "Active journals",
     "coverageReversed": "Reversed/reversal",
     "coverageAudit": "Audit rows",
-    "coverageMissing": "Missing audit"
+    "coverageMissing": "Missing audit",
+    "periodControlTitle": "Period lock",
+    "periodControlHint": "Close a reported period to stop back-dated changes. Reopening needs a reason and is recorded.",
+    "periodReason": "Reason (required to reopen)",
+    "closePeriod": "Close period",
+    "reopenPeriod": "Reopen period",
+    "periodClosed": "Period closed",
+    "periodReopened": "Period reopened",
+    "periodRangeNeeded": "Select a specific period first",
+    "periodReasonNeeded": "A reason is required to reopen",
+    "noPeriods": "No closed periods",
+    "statusClosed": "Closed",
+    "statusOpen": "Open"
   },
   "opening": {
     "title": "Let's establish your starting position",
