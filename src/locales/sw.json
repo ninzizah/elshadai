@@ -1155,7 +1155,8 @@
       "unbalanced_journal": "Kumbukumbu isiyosawazishwa",
       "closed_period_entry": "Kumbukumbu katika kipindi kilichofungwa",
       "reversal_missing_reason": "Kurejesha bila sababu",
-      "orphan_journal_line": "Mstari wa kumbukumbu usio na kumbukumbu"
+      "orphan_journal_line": "Mstari wa kumbukumbu usio na kumbukumbu",
+      "subledger_mismatch": "Tofauti ya leja ndogo"
     },
     "ledgerHint": "Kila mwenendo uliorekodiwa kwenye akaunti hii.",
     "incomeHint": "Ulichopata na kilichokugharimu katika kipindi hiki.",

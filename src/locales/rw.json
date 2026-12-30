@@ -1154,7 +1154,8 @@
       "unbalanced_journal": "Inyandiko itangana",
       "closed_period_entry": "Inyandiko mu gihe cyafunzwe",
       "reversal_missing_reason": "Isubiramo ridafite impamvu",
-      "orphan_journal_line": "Umurongo w'inyandiko utagira nyina"
+      "orphan_journal_line": "Umurongo w'inyandiko utagira nyina",
+      "subledger_mismatch": "Itandukaniro ry’ibitabo by’abanyeshuri"
     },
     "ledgerHint": "Ingendo zose zanditswe kuri iyi konti.",
     "incomeHint": "Ibyo winjije n'ibyo byagutwaye muri iki gihe.",

@@ -1154,7 +1154,8 @@
       "unbalanced_journal": "Unbalanced journal",
       "closed_period_entry": "Entry inside closed period",
       "reversal_missing_reason": "Reversal missing reason",
-      "orphan_journal_line": "Orphan journal line"
+      "orphan_journal_line": "Orphan journal line",
+      "subledger_mismatch": "Subledger mismatch"
     },
     "ledgerHint": "Every movement recorded on this account.",
     "incomeHint": "What you earned and what it cost you over the period.",

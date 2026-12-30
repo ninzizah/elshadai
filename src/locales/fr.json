@@ -1154,7 +1154,8 @@
       "unbalanced_journal": "Écriture déséquilibrée",
       "closed_period_entry": "Écriture en période clôturée",
       "reversal_missing_reason": "Contre-passation sans motif",
-      "orphan_journal_line": "Ligne d'écriture orpheline"
+      "orphan_journal_line": "Ligne d'écriture orpheline",
+      "subledger_mismatch": "Écart entre sous-grand livre et grand livre"
     },
     "ledgerHint": "Tous les mouvements de ce compte.",
     "incomeHint": "Ce que vous avez gagné et ce que cela a coûté.",
