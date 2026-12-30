@@ -597,7 +597,8 @@
       "bakery_staff": "Bakery staff",
       "kitchen_staff": "Kitchen staff",
       "canteen_staff": "Canteen staff",
-      "general_staff": "Staff"
+      "general_staff": "Staff",
+      "auditor": "Auditor (read-only)"
     },
     "editTitle": "Edit staff member",
     "passwordHint": "At least 6 characters. The employee will be asked to change it at first sign-in.",

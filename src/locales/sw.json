@@ -561,7 +561,8 @@
       "bakery_staff": "Mfanyakazi wa mikate",
       "kitchen_staff": "Mfanyakazi wa jikoni",
       "canteen_staff": "Mfanyakazi wa kantini",
-      "general_staff": "Mfanyakazi"
+      "general_staff": "Mfanyakazi",
+      "auditor": "Mkaguzi (kusoma tu)"
     },
     "editTitle": "Hariri mfanyakazi",
     "passwordHint": "Angalau herufi 6. Mfanyakazi ataombwa kuibadilisha akiingia mara ya kwanza.",

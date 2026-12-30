@@ -561,7 +561,8 @@
       "bakery_staff": "Umukozi w'imigati",
       "kitchen_staff": "Umukozi wo mu gikoni",
       "canteen_staff": "Umukozi wa kantine",
-      "general_staff": "Umukozi"
+      "general_staff": "Umukozi",
+      "auditor": "Umugenzuzi (gusoma gusa)"
     },
     "editTitle": "Hindura umukozi",
     "passwordHint": "Nibura inyuguti 6. Umukozi azasabwa kuyihindura ubwa mbere yinjiye.",

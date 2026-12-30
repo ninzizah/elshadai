@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useState, useMemo } from "react";
 import { useBusiness } from "@/hooks/useBusiness";
+import { useMe } from "@/hooks/useDepartments";
 import { formatCurrency, formatNumber, marginPct } from "@/lib/format";
 import { FileDown, Save } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -62,6 +63,7 @@ function rangeStart(r: Range) {
 function Reports() {
   const { t } = useTranslation();
   const { data: business } = useBusiness();
+  const { data: me } = useMe();
   const currency = business?.currency ?? "RWF";
   const [range, setRange] = useState<Range>("daily");
   const [view, setView] = useState<"day" | "period">("day");
@@ -375,9 +377,11 @@ function Reports() {
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <Button onClick={saveSnapshot} disabled={savingDay} className="gap-2">
-                  <Save className="h-4 w-4" /> {t("reports.saveSnapshot")}
-                </Button>
+                {!me?.isAuditor && (
+                  <Button onClick={saveSnapshot} disabled={savingDay} className="gap-2">
+                    <Save className="h-4 w-4" /> {t("reports.saveSnapshot")}
+                  </Button>
+                )}
                 <Input
                   value={dateFilter}
                   onChange={(e) => setDateFilter(e.target.value)}

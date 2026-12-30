@@ -15,6 +15,7 @@ const createSchema = z.object({
     "kitchen_staff",
     "canteen_staff",
     "general_staff",
+    "auditor",
   ]),
 });
 
@@ -23,7 +24,7 @@ const updateSchema = z.object({
   fullName: z.string().trim().min(1).max(100).optional(),
   departmentId: z.string().uuid().nullable().optional(),
   role: z
-    .enum(["manager", "cashier", "bakery_staff", "kitchen_staff", "canteen_staff", "general_staff"])
+    .enum(["manager", "cashier", "bakery_staff", "kitchen_staff", "canteen_staff", "general_staff", "auditor"])
     .optional(),
   isActive: z.boolean().optional(),
   password: z.string().min(6).max(72).optional(),

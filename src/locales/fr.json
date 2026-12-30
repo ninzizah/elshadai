@@ -561,7 +561,8 @@
       "bakery_staff": "Employé boulangerie",
       "kitchen_staff": "Employé cuisine",
       "canteen_staff": "Employé cantine",
-      "general_staff": "Employé"
+      "general_staff": "Employé",
+      "auditor": "Auditeur (lecture seule)"
     },
     "editTitle": "Modifier l'employé",
     "passwordHint": "Au moins 6 caractères. L'employé devra le changer à la première connexion.",

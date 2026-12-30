@@ -95,9 +95,11 @@ function useNav(): NavItem[] {
     "/school", "/students", "/school-purchases", "/school-budget", "/payroll", "/school-parents", "/bank-reconciliation",
     "/construction-suppliers",
   ];
+  const AUDITOR_SCREENS = ["/finance", "/reports", "/audit", "/history"];
   const filtered = items.filter((item) => {
     // The organisation type decides which modules exist at all.
     if (!orgAllows(org, item.to)) return false;
+    if (me?.isAuditor) return AUDITOR_SCREENS.includes(item.to);
     if (item.to === "/bakery" && !bakery.isBakeryBusiness) return false;
     if (item.to === "/production" && !showProduction) return false;
     if (item.to === "/recipes" && !showProduction) return false;
@@ -134,7 +136,7 @@ function useAccessGuard(nav: NavItem[]) {
   const bakery = useBakeryMode();
   const { org, known } = useOrgType();
   const ready = !!me && known && !bakery.loading;
-  const home = org === "business" && bakery.active ? "/bakery" : ORG_CONFIG[org].home;
+  const home = me?.isAuditor ? "/finance" : org === "business" && bakery.active ? "/bakery" : ORG_CONFIG[org].home;
   const allowed =
     !ready ||
     nav.some((i) => loc.pathname === i.to || loc.pathname.startsWith(i.to + "/")) ||

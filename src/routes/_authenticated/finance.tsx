@@ -126,7 +126,7 @@ function Finance() {
 
   const periodTb = useQuery({
     queryKey: ["gl-tb", from, to],
-    enabled: isOwner,
+    enabled: canReadFinance,
     queryFn: async () => {
       const { data, error } = await rpc("gl_trial_balance", { p_from: from, p_to: to });
       if (error) throw new Error(error.message);
@@ -136,7 +136,7 @@ function Finance() {
 
   const cumulativeTb = useQuery({
     queryKey: ["gl-tb-cumulative", asOf],
-    enabled: isOwner,
+    enabled: canReadFinance,
     queryFn: async () => {
       const { data, error } = await rpc("gl_trial_balance", { p_from: null, p_to: asOf });
       if (error) throw new Error(error.message);
@@ -146,7 +146,7 @@ function Finance() {
 
   const journal = useQuery({
     queryKey: ["gl-journal", from, to],
-    enabled: isOwner,
+    enabled: canReadFinance,
     queryFn: async () => {
       const { data, error } = await rpc("gl_journal", { p_from: from, p_to: to, p_limit: 200 });
       if (error) throw new Error(error.message);
@@ -156,7 +156,7 @@ function Finance() {
 
   const cash = useQuery({
     queryKey: ["gl-cash", from, to],
-    enabled: isOwner,
+    enabled: canReadFinance,
     queryFn: async () => {
       const { data, error } = await rpc("gl_cash_flow", { p_from: from, p_to: to });
       if (error) throw new Error(error.message);
@@ -166,7 +166,7 @@ function Finance() {
 
   const cashPosition = useQuery({
     queryKey: ["gl-cash-position", from, to],
-    enabled: isOwner,
+    enabled: canReadFinance,
     queryFn: async () => {
       const { data, error } = await rpc("gl_cash_position", { p_from: from, p_to: to });
       if (error) throw new Error(error.message);
@@ -201,7 +201,7 @@ function Finance() {
 
   const coverage = useQuery({
     queryKey: ["finance-coverage"],
-    enabled: isOwner,
+    enabled: canReadFinance,
     queryFn: async () => {
       const { data, error } = await rpc("finance_coverage_check", {});
       if (error) throw new Error(error.message);
@@ -211,7 +211,7 @@ function Finance() {
 
   const periods = useQuery({
     queryKey: ["accounting-periods"],
-    enabled: isOwner,
+    enabled: canReadFinance,
     queryFn: async () => {
       const { data, error } = await supabase
         .from("accounting_periods")
@@ -380,7 +380,7 @@ function Finance() {
     doc.save(`elshadai-financials-${to}.pdf`);
   }
 
-  if (me && !isOwner) {
+  if (me && !canReadFinance) {
     return (
       <Card className="mx-auto max-w-lg">
         <CardContent className="flex flex-col items-center gap-3 p-10 text-center">
@@ -413,50 +413,54 @@ function Finance() {
         </TabsList>
       </Tabs>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">{t("finance.periodControlTitle")}</CardTitle>
-          <p className="text-sm text-muted-foreground">{t("finance.periodControlHint")}</p>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <div className="flex flex-wrap items-end gap-2">
-            <Input
-              value={periodReason}
-              onChange={(e) => setPeriodReason(e.target.value)}
-              placeholder={t("finance.periodReason")}
-              className="max-w-md"
-            />
-            <Button size="sm" variant="outline" onClick={closePeriod} disabled={!from || !to}>
-              {t("finance.closePeriod")}
-            </Button>
-            <Button size="sm" variant="outline" onClick={reopenPeriod} disabled={!from || !to}>
-              {t("finance.reopenPeriod")}
-            </Button>
-          </div>
-          <div className="space-y-1 text-xs">
-            {(periods.data ?? []).length === 0 ? (
-              <div className="text-muted-foreground">{t("finance.noPeriods")}</div>
-            ) : (
-              (periods.data ?? []).map((p) => (
-                <div
-                  key={p.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded border px-2 py-1.5"
-                >
-                  <span className="font-medium">
-                    {p.period_start} → {p.period_end}
-                  </span>
-                  <span className={p.status === "closed" ? "text-destructive" : "text-emerald-600"}>
-                    {p.status === "closed" ? t("finance.statusClosed") : t("finance.statusOpen")}
-                  </span>
-                  <span className="text-muted-foreground">
-                    {p.status === "closed" ? p.closed_reason || "—" : p.reopen_reason || "—"}
-                  </span>
-                </div>
-              ))
-            )}
-          </div>
-        </CardContent>
-      </Card>
+      {isOwner && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">{t("finance.periodControlTitle")}</CardTitle>
+            <p className="text-sm text-muted-foreground">{t("finance.periodControlHint")}</p>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <div className="flex flex-wrap items-end gap-2">
+              <Input
+                value={periodReason}
+                onChange={(e) => setPeriodReason(e.target.value)}
+                placeholder={t("finance.periodReason")}
+                className="max-w-md"
+              />
+              <Button size="sm" variant="outline" onClick={closePeriod} disabled={!from || !to}>
+                {t("finance.closePeriod")}
+              </Button>
+              <Button size="sm" variant="outline" onClick={reopenPeriod} disabled={!from || !to}>
+                {t("finance.reopenPeriod")}
+              </Button>
+            </div>
+            <div className="space-y-1 text-xs">
+              {(periods.data ?? []).length === 0 ? (
+                <div className="text-muted-foreground">{t("finance.noPeriods")}</div>
+              ) : (
+                (periods.data ?? []).map((p) => (
+                  <div
+                    key={p.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded border px-2 py-1.5"
+                  >
+                    <span className="font-medium">
+                      {p.period_start} → {p.period_end}
+                    </span>
+                    <span
+                      className={p.status === "closed" ? "text-destructive" : "text-emerald-600"}
+                    >
+                      {p.status === "closed" ? t("finance.statusClosed") : t("finance.statusOpen")}
+                    </span>
+                    <span className="text-muted-foreground">
+                      {p.status === "closed" ? p.closed_reason || "—" : p.reopen_reason || "—"}
+                    </span>
+                  </div>
+                ))
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Kpi label={t("finance.revenue")} value={formatCurrency(income.revenueTotal, currency)} />

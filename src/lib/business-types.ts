@@ -21,6 +21,7 @@ export const STAFF_ROLES = [
   "kitchen_staff",
   "canteen_staff",
   "general_staff",
+  "auditor",
 ] as const;
 export type StaffRole = (typeof STAFF_ROLES)[number];
 
@@ -65,4 +66,3 @@ export function productionUnitKey(kind: BusinessType | null | undefined) {
       return "items";
   }
 }
-

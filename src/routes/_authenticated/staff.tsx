@@ -55,6 +55,7 @@ const ASSIGNABLE_ROLES = [
   "kitchen_staff",
   "canteen_staff",
   "general_staff",
+  "auditor",
 ] as const;
 type AssignableRole = (typeof ASSIGNABLE_ROLES)[number];
 

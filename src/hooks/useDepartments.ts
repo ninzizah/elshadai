@@ -37,6 +37,7 @@ export type Me = {
   departmentId: string | null;
   isOwner: boolean;
   isManager: boolean;
+  isAuditor: boolean;
 };
 
 /** Who am I in this business: the owner, or a staff member with a role/department. */
@@ -47,7 +48,15 @@ export function useMe() {
       const { data: auth } = await supabase.auth.getUser();
       const user = auth.user;
       if (!user) {
-        return { userId: null, name: "", role: "cashier", departmentId: null, isOwner: false, isManager: false };
+        return {
+          userId: null,
+          name: "",
+          role: "cashier",
+          departmentId: null,
+          isOwner: false,
+          isManager: false,
+          isAuditor: false,
+        };
       }
       const { data: biz } = await supabase
         .from("businesses")
@@ -62,6 +71,7 @@ export function useMe() {
           departmentId: null,
           isOwner: true,
           isManager: true,
+          isAuditor: false,
         };
       }
       const { data: staff } = await supabase
@@ -78,6 +88,7 @@ export function useMe() {
         departmentId: staff?.department_id ?? null,
         isOwner: false,
         isManager: role === "manager",
+        isAuditor: role === "auditor",
       };
     },
     staleTime: 60_000,
