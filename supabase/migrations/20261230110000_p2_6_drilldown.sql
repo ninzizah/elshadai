@@ -1,3 +1,7 @@
+DROP FUNCTION IF EXISTS public.gl_ledger(uuid, date, date);
+DROP FUNCTION IF EXISTS public.gl_ledger(uuid, date, date, integer);
+DROP FUNCTION IF EXISTS public.gl_journal(date, date, integer);
+
 CREATE OR REPLACE FUNCTION public.gl_ledger(
   p_account_id uuid, p_from date DEFAULT NULL, p_to date DEFAULT NULL, p_limit integer DEFAULT 500
 )
