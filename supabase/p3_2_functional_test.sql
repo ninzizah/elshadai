@@ -33,8 +33,8 @@ BEGIN
   END;
 
   BEGIN
-    INSERT INTO public.expenses (business_id, amount, category, note, payment_method)
-    VALUES (v_biz, 100, 'other', 'auditor write test', 'cash');
+    INSERT INTO public.expenses (business_id, amount, category, note)
+    VALUES (v_biz, 100, 'other', 'auditor write test');
     RAISE EXCEPTION 'FAIL: auditor inserted an expense';
   EXCEPTION WHEN raise_exception THEN
     IF SQLERRM NOT LIKE '%read-only%' THEN RAISE; END IF;
