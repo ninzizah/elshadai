@@ -34,7 +34,7 @@ BEGIN
   IF v_cnt <> 1 THEN RAISE EXCEPTION 'FAIL: expected 1 journal post audit event, got %', v_cnt; END IF;
   RAISE NOTICE 'PASS 2: journal post auto-audited with lines and source link';
 
-  UPDATE public.expenses SET voided_at = now(), voided_reason = 'P1.6 test void' WHERE id = v_exp;
+  PERFORM public.void_transaction('expense', v_exp, 'P1.6 test void');
   SELECT count(*) INTO v_cnt FROM public.audit_log
    WHERE business_id = v_biz AND entity_type = 'expenses' AND entity_id = v_exp
      AND action = 'voided' AND reason = 'P1.6 test void' AND before_data IS NOT NULL;
