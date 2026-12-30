@@ -42,7 +42,7 @@ BEGIN
   END;
 
   BEGIN
-    PERFORM public.gl_post_opening_balances('[]'::jsonb);
+    PERFORM public.record_universal_sale('[{}]'::jsonb);
     RAISE EXCEPTION 'FAIL: auditor invoked a definer write RPC';
   EXCEPTION WHEN raise_exception THEN
     IF SQLERRM NOT LIKE '%read-only%' THEN RAISE; END IF;
