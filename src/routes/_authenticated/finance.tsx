@@ -58,8 +58,50 @@ type JournalRow = {
   memo: string;
   source_type: string;
   source_id: string | null;
+  reversed_at: string | null;
+  reverses_entry_id: string | null;
   lines: { code: string; name: string; debit: number; credit: number; memo: string | null }[];
   total: number;
+  total_count: number;
+};
+
+type TraceRow = {
+  entry: {
+    id: string;
+    entry_date: string;
+    memo: string;
+    source_type: string;
+    source_id: string | null;
+    reversed_at: string | null;
+    reverses_entry_id: string | null;
+    created_at: string;
+  };
+  lines: { code: string; name: string; debit: number; credit: number; memo: string | null }[];
+  source_documents: {
+    entity_type: string;
+    entity_id: string | null;
+    action: string;
+    before_data: unknown;
+    after_data: unknown;
+    reason: string | null;
+    created_at: string;
+  }[];
+  audit_events: {
+    id: string;
+    actor_name: string | null;
+    entity_type: string;
+    action: string;
+    reason: string | null;
+    journal_id: string | null;
+    created_at: string;
+  }[];
+  reversals: {
+    id: string;
+    entry_date: string;
+    memo: string;
+    source_type: string;
+    relation: string;
+  }[];
 };
 
 type CashRow = { bucket: string; inflow: number; outflow: number };
@@ -119,6 +161,7 @@ function Finance() {
   const [periodReason, setPeriodReason] = useState("");
   const [asOf, setAsOf] = useState(isoDay(new Date()));
   const [ledgerAccount, setLedgerAccount] = useState<TbRow | null>(null);
+  const [traceEntryId, setTraceEntryId] = useState<string | null>(null);
 
   const from = periodStart(period);
   const to = isoDay(new Date());
@@ -148,7 +191,7 @@ function Finance() {
     queryKey: ["gl-journal", from, to],
     enabled: canReadFinance,
     queryFn: async () => {
-      const { data, error } = await rpc("gl_journal", { p_from: from, p_to: to, p_limit: 200 });
+      const { data, error } = await rpc("gl_journal", { p_from: from, p_to: to, p_limit: 1000 });
       if (error) throw new Error(error.message);
       return (data as JournalRow[]) ?? [];
     },
@@ -180,8 +223,9 @@ function Finance() {
     queryFn: async () => {
       const { data, error } = await rpc("gl_ledger", {
         p_account_id: ledgerAccount!.account_id,
-        p_from: null,
+        p_from: from,
         p_to: to,
+        p_limit: 1000,
       });
       if (error) throw new Error(error.message);
       return (
@@ -191,11 +235,23 @@ function Finance() {
           memo: string;
           source_type: string;
           source_id: string | null;
+          reversed_at: string | null;
+          reverses_entry_id: string | null;
           line_memo: string | null;
           debit: number;
           credit: number;
         }[]) ?? []
       );
+    },
+  });
+
+  const trace = useQuery({
+    queryKey: ["finance-trace", traceEntryId],
+    enabled: !!traceEntryId,
+    queryFn: async () => {
+      const { data, error } = await rpc("finance_entry_trace", { p_entry_id: traceEntryId });
+      if (error) throw new Error(error.message);
+      return ((data as TraceRow[]) ?? [])[0] ?? null;
     },
   });
 
@@ -549,9 +605,20 @@ function Finance() {
                     <div className="font-medium">{e.memo}</div>
                     <div className="text-xs text-muted-foreground">{e.entry_date}</div>
                   </div>
-                  <div className="mt-1 text-[11px] text-muted-foreground">
-                    {e.source_type}
-                    {e.source_id ? <span className="ml-2 font-mono">{e.source_id}</span> : null}
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+                    <span>{e.source_type}</span>
+                    {e.source_id ? <span className="font-mono">{e.source_id}</span> : null}
+                    {e.reversed_at ? (
+                      <span className="text-destructive">{t("finance.reversed")}</span>
+                    ) : null}
+                    <Button
+                      variant="link"
+                      size="sm"
+                      className="h-auto p-0 text-[11px]"
+                      onClick={() => setTraceEntryId(e.entry_id)}
+                    >
+                      {t("finance.trace")}
+                    </Button>
                   </div>
                   <ul className="mt-3 space-y-1.5">
                     {e.lines.map((l, i) => (
@@ -572,6 +639,9 @@ function Finance() {
                   </ul>
                 </div>
               ))}
+              {((journal.data ?? [])[0]?.total_count ?? 0) > (journal.data ?? []).length && (
+                <div className="text-xs text-muted-foreground">{t("finance.truncated")}</div>
+              )}
             </CardContent>
           </Card>
         </TabsContent>
@@ -898,6 +968,20 @@ function Finance() {
                     <div className="font-medium">{e.memo}</div>
                     <div className="text-xs text-muted-foreground">{e.entry_date}</div>
                   </div>
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+                    <span>{e.source_type}</span>
+                    {e.reversed_at ? (
+                      <span className="text-destructive">{t("finance.reversed")}</span>
+                    ) : null}
+                    <Button
+                      variant="link"
+                      size="sm"
+                      className="h-auto p-0 text-[11px]"
+                      onClick={() => setTraceEntryId(e.entry_id)}
+                    >
+                      {t("finance.trace")}
+                    </Button>
+                  </div>
                   <ul className="mt-3 space-y-1.5">
                     {e.lines.map((l, i) => (
                       <li
@@ -917,6 +1001,9 @@ function Finance() {
                   </ul>
                 </div>
               ))}
+              {((journal.data ?? [])[0]?.total_count ?? 0) > (journal.data ?? []).length && (
+                <div className="text-xs text-muted-foreground">{t("finance.truncated")}</div>
+              )}
             </CardContent>
           </Card>
         </TabsContent>
@@ -932,6 +1019,9 @@ function Finance() {
             {(ledger.data ?? []).length === 0 && (
               <div className="text-sm text-muted-foreground">{t("common.empty")}</div>
             )}
+            {(ledger.data ?? []).length >= 1000 && (
+              <div className="text-xs text-muted-foreground">{t("finance.truncated")}</div>
+            )}
             {(ledger.data ?? []).map((l, i) => (
               <div
                 key={`${l.entry_id}-${i}`}
@@ -943,9 +1033,20 @@ function Finance() {
                     {l.entry_date}
                     {l.line_memo ? ` · ${l.line_memo}` : ""}
                   </div>
-                  <div className="truncate text-[11px] text-muted-foreground">
-                    {l.source_type}
-                    {l.source_id ? <span className="ml-2 font-mono">{l.source_id}</span> : null}
+                  <div className="flex flex-wrap items-center gap-2 truncate text-[11px] text-muted-foreground">
+                    <span>{l.source_type}</span>
+                    {l.source_id ? <span className="font-mono">{l.source_id}</span> : null}
+                    {l.reversed_at ? (
+                      <span className="text-destructive">{t("finance.reversed")}</span>
+                    ) : null}
+                    <Button
+                      variant="link"
+                      size="sm"
+                      className="h-auto p-0 text-[11px]"
+                      onClick={() => setTraceEntryId(l.entry_id)}
+                    >
+                      {t("finance.trace")}
+                    </Button>
                   </div>
                 </div>
                 <span className="tabular-nums">
@@ -955,6 +1056,99 @@ function Finance() {
                 </span>
               </div>
             ))}
+          </div>
+        </SheetContent>
+      </Sheet>
+      <Sheet open={!!traceEntryId} onOpenChange={(o) => !o && setTraceEntryId(null)}>
+        <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-xl">
+          <SheetHeader>
+            <SheetTitle>{t("finance.traceTitle")}</SheetTitle>
+          </SheetHeader>
+          <div className="mt-4 space-y-4 px-4 pb-8">
+            {trace.isLoading && (
+              <div className="text-sm text-muted-foreground">{t("common.loading")}</div>
+            )}
+            {!trace.isLoading && !trace.data && (
+              <div className="text-sm text-muted-foreground">{t("common.empty")}</div>
+            )}
+            {trace.data && (
+              <>
+                <div className="rounded-md border p-3 text-sm">
+                  <div className="font-medium">{trace.data.entry.memo}</div>
+                  <div className="mt-1 text-xs text-muted-foreground">
+                    {trace.data.entry.entry_date} · {trace.data.entry.source_type}
+                    {trace.data.entry.source_id ? ` · ${trace.data.entry.source_id}` : ""}
+                  </div>
+                  {trace.data.entry.reversed_at && (
+                    <div className="mt-1 text-xs text-destructive">{t("finance.reversed")}</div>
+                  )}
+                  {trace.data.entry.reverses_entry_id && (
+                    <div className="mt-1 font-mono text-xs text-muted-foreground">
+                      {t("finance.reverses")} {trace.data.entry.reverses_entry_id}
+                    </div>
+                  )}
+                </div>
+                <div>
+                  <div className="mb-2 text-sm font-medium">{t("finance.journal")}</div>
+                  <div className="space-y-1">
+                    {trace.data.lines.map((l, i) => (
+                      <div key={i} className="flex justify-between gap-2 text-sm">
+                        <span>
+                          {l.code} · {l.name}
+                        </span>
+                        <span className="tabular-nums">
+                          {num(l.debit) > 0
+                            ? `${t("finance.debit")} ${formatCurrency(num(l.debit), currency)}`
+                            : `${t("finance.credit")} ${formatCurrency(num(l.credit), currency)}`}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                {trace.data.reversals.length > 0 && (
+                  <div>
+                    <div className="mb-2 text-sm font-medium">{t("finance.reversalLinks")}</div>
+                    {trace.data.reversals.map((r) => (
+                      <div key={r.id} className="text-xs text-muted-foreground">
+                        {r.entry_date} · {r.memo} · {r.relation}
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {trace.data.source_documents.length > 0 && (
+                  <div>
+                    <div className="mb-2 text-sm font-medium">{t("finance.sourceDocuments")}</div>
+                    <div className="space-y-2">
+                      {trace.data.source_documents.map((d, i) => (
+                        <div key={i} className="rounded-md border p-3 text-xs">
+                          <div className="font-medium">
+                            {d.entity_type} · {d.action}
+                            {d.reason ? ` · ${d.reason}` : ""}
+                          </div>
+                          <pre className="mt-1 overflow-x-auto whitespace-pre-wrap break-all text-[11px] text-muted-foreground">
+                            {JSON.stringify(d.after_data ?? d.before_data, null, 2)}
+                          </pre>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {trace.data.audit_events.length > 0 && (
+                  <div>
+                    <div className="mb-2 text-sm font-medium">{t("finance.traceAudit")}</div>
+                    <div className="space-y-1">
+                      {trace.data.audit_events.map((a) => (
+                        <div key={a.id} className="text-xs text-muted-foreground">
+                          {a.created_at} · {a.action} · {a.entity_type}
+                          {a.actor_name ? ` · ${a.actor_name}` : ""}
+                          {a.reason ? ` · ${a.reason}` : ""}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
           </div>
         </SheetContent>
       </Sheet>
