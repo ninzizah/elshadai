@@ -265,6 +265,26 @@ function Finance() {
     },
   });
 
+  const exceptions = useQuery({
+    queryKey: ["finance-exceptions"],
+    enabled: canReadFinance,
+    queryFn: async () => {
+      const { data, error } = await rpc("finance_exceptions", {});
+      if (error) throw new Error(error.message);
+      return (
+        (data as {
+          kind: string;
+          severity: string;
+          source_type: string | null;
+          source_id: string | null;
+          entry_id: string | null;
+          detail: string;
+          detected_at: string;
+        }[]) ?? []
+      );
+    },
+  });
+
   const periods = useQuery({
     queryKey: ["accounting-periods"],
     enabled: canReadFinance,
@@ -577,6 +597,14 @@ function Finance() {
           <TabsTrigger value="income">{t("finance.incomeStatement")}</TabsTrigger>
           <TabsTrigger value="balance">{t("finance.balanceSheet")}</TabsTrigger>
           <TabsTrigger value="cash">{t("finance.cashFlow")}</TabsTrigger>
+          <TabsTrigger value="exceptions">
+            {t("finance.exceptions")}
+            {(exceptions.data ?? []).length > 0 && (
+              <span className="ml-2 rounded-full bg-destructive px-1.5 text-[10px] text-destructive-foreground">
+                {(exceptions.data ?? []).length}
+              </span>
+            )}
+          </TabsTrigger>
         </TabsList>
 
         {/* ---------- Journal ---------- */}
@@ -938,6 +966,53 @@ function Finance() {
                     : `${t("finance.checkOff")} ${formatCurrency(num(cashPosition.data?.closing) - num(cashPosition.data?.accounts_total), currency)}`}
                 </span>
               </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="exceptions" className="mt-4">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">{t("finance.exceptions")}</CardTitle>
+              <p className="text-sm text-muted-foreground">{t("finance.exceptionsHint")}</p>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              {(exceptions.data ?? []).length === 0 && (
+                <div className="text-sm text-emerald-600">{t("finance.exceptionsClean")}</div>
+              )}
+              {(exceptions.data ?? []).map((x, i) => (
+                <div
+                  key={`${x.kind}-${x.entry_id ?? x.source_id ?? i}`}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border p-3 text-sm"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 font-medium">
+                      <span
+                        className={
+                          x.severity === "critical"
+                            ? "text-destructive"
+                            : x.severity === "high"
+                              ? "text-amber-600"
+                              : "text-muted-foreground"
+                        }
+                      >
+                        {t(`finance.exceptionKinds.${x.kind}`, { defaultValue: x.kind })}
+                      </span>
+                    </div>
+                    <div className="text-xs text-muted-foreground">{x.detail}</div>
+                  </div>
+                  {x.entry_id && (
+                    <Button
+                      variant="link"
+                      size="sm"
+                      className="h-auto p-0 text-xs"
+                      onClick={() => setTraceEntryId(x.entry_id)}
+                    >
+                      {t("finance.trace")}
+                    </Button>
+                  )}
+                </div>
+              ))}
             </CardContent>
           </Card>
         </TabsContent>
