@@ -17,6 +17,7 @@ BEGIN
 
   PERFORM public.close_accounting_period(v_start, v_end, 'P3 test close');
 
+  EXECUTE 'SET LOCAL ROLE postgres'; -- gl_post is internal-only (definer context)
   BEGIN
     PERFORM public.gl_post(v_biz, v_start, 'P3 blocked', 'p3_test', gen_random_uuid(),
       jsonb_build_array(
@@ -29,6 +30,7 @@ BEGIN
     RAISE NOTICE 'PASS 1: posting into closed period blocked';
   END;
 
+  EXECUTE 'SET LOCAL ROLE authenticated';
   BEGIN
     PERFORM public.reopen_accounting_period(v_start, v_end, '   ');
     RAISE EXCEPTION 'FAIL: reopen without reason allowed';
@@ -38,6 +40,7 @@ BEGIN
   END;
 
   PERFORM public.reopen_accounting_period(v_start, v_end, 'P3 test reopen');
+  EXECUTE 'SET LOCAL ROLE postgres';
   v_entry := public.gl_post(v_biz, v_start, 'P3 allowed after reopen', 'p3_test', gen_random_uuid(),
     jsonb_build_array(
       jsonb_build_object('account_id', v_acct, 'debit', 10, 'credit', 0),
