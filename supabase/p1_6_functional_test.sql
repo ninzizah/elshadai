@@ -14,6 +14,7 @@ BEGIN
 
   INSERT INTO public.expenses (business_id, amount, category, note)
   VALUES (v_biz, 100, 'other', 'P1.6 audit coverage test') RETURNING id INTO v_exp;
+  SET CONSTRAINTS audit_journal_post IMMEDIATE;
 
   SELECT count(*) INTO v_cnt FROM public.audit_log
    WHERE business_id = v_biz AND entity_type = 'expenses' AND entity_id = v_exp
