@@ -1143,6 +1143,8 @@
     "sourceDocuments": "Source record snapshot",
     "traceAudit": "Audit trail",
     "truncated": "Showing first 1000 entries only; narrow the date range to see more.",
+    "exportEvidence": "Evidence package",
+    "evidenceExported": "Evidence package downloaded.",
     "ledgerHint": "Every movement recorded on this account.",
     "incomeHint": "What you earned and what it cost you over the period.",
     "cashFlowHint": "Opening cash, what came in, what went out, and what is left.",

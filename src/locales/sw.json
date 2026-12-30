@@ -1144,6 +1144,8 @@
     "sourceDocuments": "Nakala ya chanzo",
     "traceAudit": "Njia ya ukaguzi",
     "truncated": "Inaonyesha kumbukumbu 1000 za kwanza tu; punguza kipindi kuona zaidi.",
+    "exportEvidence": "Kifurushi cha ushahidi",
+    "evidenceExported": "Kifurushi cha ushahidi kimepakuliwa.",
     "ledgerHint": "Kila mwenendo uliorekodiwa kwenye akaunti hii.",
     "incomeHint": "Ulichopata na kilichokugharimu katika kipindi hiki.",
     "cashFlowHint": "Fedha za mwanzo, zilizoingia, zilizotoka na zilizobaki.",

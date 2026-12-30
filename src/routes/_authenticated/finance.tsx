@@ -436,6 +436,31 @@ function Finance() {
     doc.save(`elshadai-financials-${to}.pdf`);
   }
 
+  async function exportEvidence() {
+    setExporting(true);
+    try {
+      const { data, error } = await rpc("finance_evidence_package", {
+        p_from: from,
+        p_to: to,
+      });
+      if (error) throw new Error(error.message);
+      const blob = new Blob([JSON.stringify(data, null, 2)], {
+        type: "application/json;charset=utf-8",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `elshadai-evidence-${from ?? "start"}-${to}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast.success(t("finance.evidenceExported"));
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : t("common.error"));
+    } finally {
+      setExporting(false);
+    }
+  }
+
   if (me && !canReadFinance) {
     return (
       <Card className="mx-auto max-w-lg">
@@ -455,9 +480,15 @@ function Finance() {
           <h1 className="text-2xl font-bold">{t("finance.title")}</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{t("finance.subtitle")}</p>
         </div>
-        <Button variant="outline" onClick={exportPdf} className="gap-2">
-          <FileDown className="h-4 w-4" /> {t("finance.export")}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" onClick={exportEvidence} disabled={exporting} className="gap-2">
+            <FileDown className="h-4 w-4" />
+            {exporting ? t("common.loading") : t("finance.exportEvidence")}
+          </Button>
+          <Button variant="outline" onClick={exportPdf} className="gap-2">
+            <FileDown className="h-4 w-4" /> {t("finance.export")}
+          </Button>
+        </div>
       </div>
 
       <Tabs value={period} onValueChange={(v) => setPeriod(v as Period)}>

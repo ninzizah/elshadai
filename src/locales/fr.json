@@ -1143,6 +1143,8 @@
     "sourceDocuments": "Aperçu de la pièce source",
     "traceAudit": "Piste d'audit",
     "truncated": "Affichage des 1000 premières écritures ; réduisez la période pour en voir plus.",
+    "exportEvidence": "Dossier de preuves",
+    "evidenceExported": "Dossier de preuves téléchargé.",
     "ledgerHint": "Tous les mouvements de ce compte.",
     "incomeHint": "Ce que vous avez gagné et ce que cela a coûté.",
     "cashFlowHint": "Trésorerie d'ouverture, entrées, sorties et solde restant.",
