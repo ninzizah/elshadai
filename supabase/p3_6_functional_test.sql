@@ -19,7 +19,6 @@ BEGIN
   EXECUTE 'SET LOCAL ROLE authenticated';
 
   INSERT INTO public.students (business_id, full_name) VALUES (v_biz, 'P3.6 Test Student') RETURNING id INTO v_student;
-  PERFORM public.gl_ensure_school_accounts(v_biz);
   PERFORM public.record_student_fee(v_student, 'Term 1', 500, 'charge', NULL, current_date, 'P3.6 test');
   SET CONSTRAINTS audit_journal_post IMMEDIATE;
   PERFORM public.record_student_payment(v_student, 700, 'cash', NULL, current_date, 'P3.6-R1', 'P3.6 test');
