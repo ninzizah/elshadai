@@ -94,7 +94,7 @@ BEGIN
   INSERT INTO public.finance_report_snapshots(
     business_id, report_date, version, period_from, period_to, source,
     source_hash, data, note, saved_by)
-  VALUES (v_biz, v_date, v_ver, p_from, p_to, 'gl', v_hash,
+  VALUES (v_biz, v_date, v_ver, COALESCE(p_from, '1900-01-01'::date), COALESCE(p_to, current_date), 'gl', v_hash,
           jsonb_build_object('hash', v_hash, 'generated_at', now(), 'evidence', v_data),
           NULLIF(btrim(p_note), ''), auth.uid())
   RETURNING id INTO v_id;
