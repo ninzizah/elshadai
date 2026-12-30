@@ -19,9 +19,13 @@ BEGIN
   RAISE NOTICE 'PASS 1: clean post produces zero exceptions';
 
   SET LOCAL ROLE postgres;
-  DELETE FROM public.audit_log WHERE business_id = v_biz AND entity_id = v_exp;
+  DELETE FROM public.audit_log a
+   USING public.journal_entries e
+   WHERE e.source_type = 'expense' AND e.source_id = v_exp AND e.business_id = v_biz
+     AND a.business_id = v_biz
+     AND (a.journal_id = e.id OR (a.entity_type = 'journal_entry' AND a.entity_id = e.id));
   SELECT count(*) INTO v_cnt FROM public.finance_exceptions() WHERE kind = 'journal_missing_audit';
   IF v_cnt < 1 THEN RAISE EXCEPTION 'FAIL: missing audit not detected'; END IF;
-  RAISE NOTICE 'PASS 2: missing audit detected as exception';
+  RAISE NOTICE 'PASS 2: missing journal audit detected as exception';
 END $$;
 ROLLBACK;
