@@ -6,7 +6,15 @@ DECLARE
   v_owner uuid; v_biz uuid; v_student uuid; v_fee uuid; v_pay1 uuid; v_pay2 uuid;
   v_app uuid; v_corr uuid; v_corr2 uuid; v_out numeric; v_adv numeric; v_entry uuid;
 BEGIN
-  SELECT owner_id, id INTO v_owner, v_biz FROM public.businesses ORDER BY created_at LIMIT 1;
+  SET LOCAL ROLE postgres;
+  SELECT id INTO v_biz FROM public.businesses WHERE org_type = 'school' ORDER BY created_at LIMIT 1;
+  IF v_biz IS NULL THEN
+    SELECT owner_id, id INTO v_owner, v_biz FROM public.businesses ORDER BY created_at LIMIT 1;
+    ALTER TABLE public.businesses DISABLE TRIGGER businesses_lock_org_type;
+    UPDATE public.businesses SET org_type = 'school' WHERE id = v_biz;
+  ELSE
+    SELECT owner_id INTO v_owner FROM public.businesses WHERE id = v_biz;
+  END IF;
   PERFORM set_config('request.jwt.claim.sub', v_owner::text, true);
   PERFORM set_config('request.jwt.claim.role', 'authenticated', true);
   EXECUTE 'SET LOCAL ROLE authenticated';
