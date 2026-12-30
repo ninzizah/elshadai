@@ -1148,7 +1148,14 @@
     "exceptions": "Exceptions",
     "exceptionsHint": "Contrôles d'intégrité sur les écritures, pièces sources, audits et périodes clôturées.",
     "exceptionsClean": "Aucune exception trouvée.",
-    "exceptionKinds": {"journal_missing_audit": "Écriture sans audit", "source_missing_journal": "Pièce source sans écriture", "unbalanced_journal": "Écriture déséquilibrée", "closed_period_entry": "Écriture en période clôturée", "reversal_missing_reason": "Contre-passation sans motif", "orphan_journal_line": "Ligne d'écriture orpheline"},
+    "exceptionKinds": {
+      "journal_missing_audit": "Écriture sans audit",
+      "source_missing_journal": "Pièce source sans écriture",
+      "unbalanced_journal": "Écriture déséquilibrée",
+      "closed_period_entry": "Écriture en période clôturée",
+      "reversal_missing_reason": "Contre-passation sans motif",
+      "orphan_journal_line": "Ligne d'écriture orpheline"
+    },
     "ledgerHint": "Tous les mouvements de ce compte.",
     "incomeHint": "Ce que vous avez gagné et ce que cela a coûté.",
     "cashFlowHint": "Trésorerie d'ouverture, entrées, sorties et solde restant.",
@@ -1220,7 +1227,31 @@
     "periodReasonNeeded": "Un motif est requis pour rouvrir",
     "noPeriods": "Aucune période clôturée",
     "statusClosed": "Clôturée",
-    "statusOpen": "Ouverte"
+    "statusOpen": "Ouverte",
+    "controls": {
+      "title": "Contrôles",
+      "snapshots": "Instantanés du grand livre",
+      "signoffs": "Validations",
+      "documents": "Registre des pièces",
+      "signOff": "Valider",
+      "saveSnapshot": "Enregistrer l'instantané",
+      "note": "Note (facultatif)",
+      "snapshotSaved": "Instantané versionné enregistré.",
+      "signed": "Validation enregistrée.",
+      "docSaved": "Pièce enregistrée.",
+      "docTitle": "Titre de la pièce",
+      "docRef": "Référence / n° de facture",
+      "docType": "Type de pièce",
+      "docPath": "Chemin ou lien du fichier",
+      "addDoc": "Enregistrer la pièce",
+      "framework": "Mappage du cadre d'états",
+      "frameworkName": "Nom du cadre",
+      "accountCode": "Code du compte",
+      "statementLine": "Ligne d'état",
+      "addMapping": "Ajouter le mappage",
+      "saveFramework": "Enregistrer la version",
+      "frameworkSaved": "Mappage enregistré."
+    }
   },
   "opening": {
     "title": "Établissons votre position de départ",

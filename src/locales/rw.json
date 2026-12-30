@@ -1148,7 +1148,14 @@
     "exceptions": "Ibibazo",
     "exceptionsHint": "Igenzura ry'ubusugire bw'inyandiko, inkomoko, ubugenzuzi n'ibihe byafunzwe.",
     "exceptionsClean": "Nta kibazo cyabonetse.",
-    "exceptionKinds": {"journal_missing_audit": "Inyandiko idafite ubugenzuzi", "source_missing_journal": "Inkomoko idafite inyandiko", "unbalanced_journal": "Inyandiko itangana", "closed_period_entry": "Inyandiko mu gihe cyafunzwe", "reversal_missing_reason": "Isubiramo ridafite impamvu", "orphan_journal_line": "Umurongo w'inyandiko utagira nyina"},
+    "exceptionKinds": {
+      "journal_missing_audit": "Inyandiko idafite ubugenzuzi",
+      "source_missing_journal": "Inkomoko idafite inyandiko",
+      "unbalanced_journal": "Inyandiko itangana",
+      "closed_period_entry": "Inyandiko mu gihe cyafunzwe",
+      "reversal_missing_reason": "Isubiramo ridafite impamvu",
+      "orphan_journal_line": "Umurongo w'inyandiko utagira nyina"
+    },
     "ledgerHint": "Ingendo zose zanditswe kuri iyi konti.",
     "incomeHint": "Ibyo winjije n'ibyo byagutwaye muri iki gihe.",
     "cashFlowHint": "Amafaranga yo mu ntangiriro, ayinjiye, ayasohotse n'asigaye.",
@@ -1220,7 +1227,31 @@
     "periodReasonNeeded": "Impamvu irakenewe kugira ngo ufungure",
     "noPeriods": "Nta bihe byafunzwe",
     "statusClosed": "Cyafunzwe",
-    "statusOpen": "Gifunguye"
+    "statusOpen": "Gifunguye",
+    "controls": {
+      "title": "Igenzura",
+      "snapshots": "Ibyanditswe by'igihe",
+      "signoffs": "Kubyemeza",
+      "documents": "Ibitabo by'inyandiko",
+      "signOff": "Emeza",
+      "saveSnapshot": "Bika icyanditswe",
+      "note": "Icyitonderwa (ntibikenewe)",
+      "snapshotSaved": "Icyanditswe cyabitswe.",
+      "signed": "Kwemeza byanditswe.",
+      "docSaved": "Inyandiko yanditswe.",
+      "docTitle": "Izina ry'inyandiko",
+      "docRef": "Nimero y'inyandiko",
+      "docType": "Ubwoko bw'inyandiko",
+      "docPath": "Inzira cyangwa isano",
+      "addDoc": "Andika inyandiko",
+      "framework": "Ihuzo ry'imitungo y'ibyo yinjije",
+      "frameworkName": "Izina ry'imiterere",
+      "accountCode": "Kode ya konti",
+      "statementLine": "Umurongo w'inyandiko",
+      "addMapping": "Ongeraho ihuzo",
+      "saveFramework": "Bika imiterere",
+      "frameworkSaved": "Ihuzo ryabitswe."
+    }
   },
   "opening": {
     "title": "Reka dushyireho aho ubucuruzi bwatangiriye",

@@ -1149,7 +1149,14 @@
     "exceptions": "Hitilafu",
     "exceptionsHint": "Ukaguzi wa uadilifu wa kumbukumbu, vyanzo, ukaguzi na kipindi kilichofungwa.",
     "exceptionsClean": "Hakuna hitilafu zilizopatikana.",
-    "exceptionKinds": {"journal_missing_audit": "Kumbukumbu bila ukaguzi", "source_missing_journal": "Chanzo bila kumbukumbu", "unbalanced_journal": "Kumbukumbu isiyosawazishwa", "closed_period_entry": "Kumbukumbu katika kipindi kilichofungwa", "reversal_missing_reason": "Kurejesha bila sababu", "orphan_journal_line": "Mstari wa kumbukumbu usio na kumbukumbu"},
+    "exceptionKinds": {
+      "journal_missing_audit": "Kumbukumbu bila ukaguzi",
+      "source_missing_journal": "Chanzo bila kumbukumbu",
+      "unbalanced_journal": "Kumbukumbu isiyosawazishwa",
+      "closed_period_entry": "Kumbukumbu katika kipindi kilichofungwa",
+      "reversal_missing_reason": "Kurejesha bila sababu",
+      "orphan_journal_line": "Mstari wa kumbukumbu usio na kumbukumbu"
+    },
     "ledgerHint": "Kila mwenendo uliorekodiwa kwenye akaunti hii.",
     "incomeHint": "Ulichopata na kilichokugharimu katika kipindi hiki.",
     "cashFlowHint": "Fedha za mwanzo, zilizoingia, zilizotoka na zilizobaki.",
@@ -1221,7 +1228,31 @@
     "periodReasonNeeded": "Sababu inahitajika kufungua upya",
     "noPeriods": "Hakuna vipindi vilivyofungwa",
     "statusClosed": "Kimefungwa",
-    "statusOpen": "Wazi"
+    "statusOpen": "Wazi",
+    "controls": {
+      "title": "Udhibiti",
+      "snapshots": "Nakala za leja",
+      "signoffs": "Uidhinishaji",
+      "documents": "Sajili ya nyaraka",
+      "signOff": "Thibitisha",
+      "saveSnapshot": "Hifadhi nakala",
+      "note": "Dokezo (si lazima)",
+      "snapshotSaved": "Nakala yenye toleo imehifadhiwa.",
+      "signed": "Uidhinishaji umeandikwa.",
+      "docSaved": "Nyaraka imesajiliwa.",
+      "docTitle": "Kichwa cha nyaraka",
+      "docRef": "Namba ya kumbukumbu",
+      "docType": "Aina ya nyaraka",
+      "docPath": "Njia au kiungo",
+      "addDoc": "Sajili nyaraka",
+      "framework": "Ramani ya mfumo wa taarifa",
+      "frameworkName": "Jina la mfumo",
+      "accountCode": "Namba ya akaunti",
+      "statementLine": "Mstari wa taarifa",
+      "addMapping": "Ongeza ramani",
+      "saveFramework": "Hifadhi toleo",
+      "frameworkSaved": "Ramani imehifadhiwa."
+    }
   },
   "opening": {
     "title": "Tuweke hali yako ya kuanzia",
