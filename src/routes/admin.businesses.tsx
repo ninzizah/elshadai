@@ -69,18 +69,12 @@ function AdminBusinesses() {
   async function toggleStatus(b: any) {
     const next = b.status === "suspended" ? "active" : "suspended";
     if (!confirm(next === "suspended" ? t("admin.confirmSuspend") : t("admin.confirmReactivate"))) return;
-    const { error } = await supabase.from("businesses").update({ status: next }).eq("id", b.id);
+    const { error } = await supabase.rpc("admin_set_business_status", {
+      p_business_id: b.id,
+      p_status: next,
+      p_note: `Business ${b.name} ${next}`,
+    });
     if (error) { toast.error(error.message); return; }
-    const { data: sess } = await supabase.auth.getSession();
-    if (sess.session) {
-      await supabase.from("admin_actions").insert({
-        admin_id: sess.session.user.id,
-        target_user_id: b.owner_id,
-        target_business_id: b.id,
-        kind: next === "suspended" ? "business_suspended" : "business_reactivated",
-        note: `Business ${b.name} ${next}`,
-      });
-    }
     toast.success(t("common.success"));
     qc.invalidateQueries({ queryKey: ["admin-businesses"] });
   }

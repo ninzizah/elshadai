@@ -24,7 +24,15 @@ const updateSchema = z.object({
   fullName: z.string().trim().min(1).max(100).optional(),
   departmentId: z.string().uuid().nullable().optional(),
   role: z
-    .enum(["manager", "cashier", "bakery_staff", "kitchen_staff", "canteen_staff", "general_staff", "auditor"])
+    .enum([
+      "manager",
+      "cashier",
+      "bakery_staff",
+      "kitchen_staff",
+      "canteen_staff",
+      "general_staff",
+      "auditor",
+    ])
     .optional(),
   isActive: z.boolean().optional(),
   password: z.string().min(6).max(72).optional(),
@@ -70,26 +78,38 @@ export const createStaff = createServerFn({ method: "POST" })
       throw new Error(/already/i.test(msg) ? "This email is already used by another account" : msg);
     }
 
-    const { error: insertError } = await supabaseAdmin.from("staff_profiles").insert({
-      user_id: created.user.id,
-      business_id: businessId,
-      full_name: data.fullName,
-      phone: data.phone,
-      department_id: data.departmentId ?? null,
-      role: data.role,
-    });
-    if (insertError) {
+    const { data: staffRow, error: insertError } = await supabaseAdmin
+      .from("staff_profiles")
+      .insert({
+        user_id: created.user.id,
+        business_id: businessId,
+        full_name: data.fullName,
+        phone: data.phone,
+        department_id: data.departmentId ?? null,
+        role: data.role,
+      })
+      .select("id")
+      .single();
+    if (insertError || !staffRow) {
       await supabaseAdmin.auth.admin.deleteUser(created.user.id);
-      throw new Error(insertError.message);
+      throw new Error(insertError?.message ?? "Could not create staff profile");
     }
 
-    await supabaseAdmin.from("audit_log").insert({
+    const { data: actor } = await context.supabase
+      .from("businesses")
+      .select("owner_name")
+      .eq("id", businessId)
+      .maybeSingle();
+    const { error: auditError } = await supabaseAdmin.from("audit_log").insert({
       business_id: businessId,
       actor_id: context.userId,
+      actor_name: actor?.owner_name ?? "Unknown",
       entity_type: "staff",
+      entity_id: staffRow.id,
       action: "created",
       after_data: { full_name: data.fullName, email, phone: data.phone, role: data.role },
     });
+    if (auditError) throw new Error(auditError.message);
 
     return { ok: true };
   });
@@ -118,7 +138,8 @@ export const updateStaff = createServerFn({ method: "POST" })
         | "bakery_staff"
         | "kitchen_staff"
         | "canteen_staff"
-        | "general_staff";
+        | "general_staff"
+        | "auditor";
       is_active?: boolean;
     } = {};
     if (data.fullName !== undefined) patch["full_name"] = data.fullName;
@@ -147,9 +168,15 @@ export const updateStaff = createServerFn({ method: "POST" })
       if (error) throw new Error(error.message);
     }
 
-    await supabaseAdmin.from("audit_log").insert({
+    const { data: actor } = await context.supabase
+      .from("businesses")
+      .select("owner_name")
+      .eq("id", businessId)
+      .maybeSingle();
+    const { error: auditError } = await supabaseAdmin.from("audit_log").insert({
       business_id: businessId,
       actor_id: context.userId,
+      actor_name: actor?.owner_name ?? "Unknown",
       entity_type: "staff",
       entity_id: staff.id,
       action: "updated",
@@ -161,6 +188,7 @@ export const updateStaff = createServerFn({ method: "POST" })
       },
       after_data: { ...patch, password_reset: !!data.password },
     });
+    if (auditError) throw new Error(auditError.message);
 
     return { ok: true };
   });
