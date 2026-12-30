@@ -19,6 +19,7 @@ import { StartingPosition } from "@/components/starting-position";
 import { FinancialHealth } from "@/components/financial-health";
 import { PayrollSummary } from "@/components/payroll-summary";
 import { orgTypeOf } from "@/lib/org-types";
+import { FinanceControls } from "@/components/finance/finance-controls";
 
 export const Route = createFileRoute("/_authenticated/finance")({
   head: () => ({
@@ -605,6 +606,7 @@ function Finance() {
               </span>
             )}
           </TabsTrigger>
+          <TabsTrigger value="controls">{t("finance.controls.title")}</TabsTrigger>
         </TabsList>
 
         {/* ---------- Journal ---------- */}
@@ -704,6 +706,11 @@ function Finance() {
             </CardContent>
           </Card>
         </TabsContent>
+
+        <TabsContent value="controls" className="mt-4">
+          <FinanceControls from={from} to={to} />
+        </TabsContent>
+
         {/* ---------- Trial balance ---------- */}
         <TabsContent value="trial" className="mt-4">
           <Card>

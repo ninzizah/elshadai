@@ -1148,7 +1148,14 @@
     "exceptions": "Exceptions",
     "exceptionsHint": "Integrity checks across journals, source records, audit events and closed periods.",
     "exceptionsClean": "No exceptions found.",
-    "exceptionKinds": {"journal_missing_audit": "Journal missing audit", "source_missing_journal": "Source record missing journal", "unbalanced_journal": "Unbalanced journal", "closed_period_entry": "Entry inside closed period", "reversal_missing_reason": "Reversal missing reason", "orphan_journal_line": "Orphan journal line"},
+    "exceptionKinds": {
+      "journal_missing_audit": "Journal missing audit",
+      "source_missing_journal": "Source record missing journal",
+      "unbalanced_journal": "Unbalanced journal",
+      "closed_period_entry": "Entry inside closed period",
+      "reversal_missing_reason": "Reversal missing reason",
+      "orphan_journal_line": "Orphan journal line"
+    },
     "ledgerHint": "Every movement recorded on this account.",
     "incomeHint": "What you earned and what it cost you over the period.",
     "cashFlowHint": "Opening cash, what came in, what went out, and what is left.",
@@ -1220,7 +1227,31 @@
     "periodReasonNeeded": "A reason is required to reopen",
     "noPeriods": "No closed periods",
     "statusClosed": "Closed",
-    "statusOpen": "Open"
+    "statusOpen": "Open",
+    "controls": {
+      "title": "Controls",
+      "snapshots": "Ledger snapshots",
+      "signoffs": "Sign-offs",
+      "documents": "Document register",
+      "signOff": "Sign off",
+      "saveSnapshot": "Save snapshot",
+      "note": "Snapshot note (optional)",
+      "snapshotSaved": "Versioned snapshot saved.",
+      "signed": "Sign-off recorded.",
+      "docSaved": "Document registered.",
+      "docTitle": "Document title",
+      "docRef": "Reference / invoice no.",
+      "docType": "Document type",
+      "docPath": "File path or link",
+      "addDoc": "Register document",
+      "framework": "Statement framework mapping",
+      "frameworkName": "Framework name",
+      "accountCode": "Account code",
+      "statementLine": "Statement line",
+      "addMapping": "Add mapping",
+      "saveFramework": "Save framework version",
+      "frameworkSaved": "Framework mapping saved."
+    }
   },
   "opening": {
     "title": "Let's establish your starting position",
