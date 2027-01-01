@@ -168,6 +168,7 @@ function Finance() {
   const from = periodStart(period);
   const to = isoDay(new Date());
   const isOwner = me ? me.isOwner : true;
+  const canReadFinance = isOwner || !!(me && me.isAuditor);
 
   const periodTb = useQuery({
     queryKey: ["gl-tb", from, to],
