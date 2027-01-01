@@ -163,6 +163,7 @@ function Finance() {
   const [asOf, setAsOf] = useState(isoDay(new Date()));
   const [ledgerAccount, setLedgerAccount] = useState<TbRow | null>(null);
   const [traceEntryId, setTraceEntryId] = useState<string | null>(null);
+  const [exporting, setExporting] = useState(false);
 
   const from = periodStart(period);
   const to = isoDay(new Date());
