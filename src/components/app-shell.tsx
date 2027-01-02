@@ -41,7 +41,15 @@ import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { ORG_CONFIG, orgAllows, orgTypeOf } from "@/lib/org-types";
 import { Shield } from "lucide-react";
 import { hasProductionModule, hasServiceModule } from "@/lib/business-types";
-import { GraduationCap, Wallet, HardHat, BadgeDollarSign, Handshake, Coins } from "lucide-react";
+import {
+  GraduationCap,
+  Wallet,
+  HardHat,
+  BadgeDollarSign,
+  Handshake,
+  Coins,
+  Sprout,
+} from "lucide-react";
 import { useMe } from "@/hooks/useDepartments";
 import { ForcePasswordChange } from "@/components/force-password-change";
 import { Palette, BookUser, CalendarDays } from "lucide-react";
@@ -93,6 +101,12 @@ function useNav(): NavItem[] {
       to: "/cooperative/shares",
       label: t("cooperative.shares"),
       icon: Coins,
+      group: "cooperative",
+    },
+    {
+      to: "/cooperative/agri",
+      label: t("cooperative.agri"),
+      icon: Sprout,
       group: "cooperative",
     },
     {

@@ -1976,6 +1976,32 @@
       "recorded": "Contribution posted to the ledger",
       "valueSaved": "Share value saved",
       "invalidValue": "Enter a share value greater than zero"
+    },
+    "agriPage": {
+      "products": "Products & unit prices",
+      "productName": "Product",
+      "unit": "Unit",
+      "unitHint": "e.g. litres, kg",
+      "pricePerUnit": "Price / unit",
+      "saveProduct": "Save product",
+      "productSaved": "Product saved",
+      "priceHint": "One fixed price per unit per product. Changing it does not alter past deliveries.",
+      "active": "Active",
+      "inactive": "Inactive",
+      "selectMemberProduct": "Choose a member and a product first",
+      "selectMember": "Choose a member first",
+      "deliveryRecorded": "Delivery posted to the ledger",
+      "paymentRecorded": "Payment posted to the ledger",
+      "owedToMember": "Owed to member",
+      "recordDelivery": "Record delivery",
+      "selectProduct": "Choose a product",
+      "product": "Product",
+      "quantity": "Quantity",
+      "date": "Date",
+      "deliveries": "Deliveries",
+      "payMember": "Pay member",
+      "payments": "Payments made",
+      "reversed": "Reversed"
     }
   },
   "orgTerms": {

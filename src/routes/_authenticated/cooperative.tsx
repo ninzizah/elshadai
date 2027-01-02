@@ -49,7 +49,7 @@ type ModuleTile = {
 const MODULES: ModuleTile[] = [
   { key: "members", icon: Users, to: "/cooperative/members" },
   { key: "shares", icon: Coins, to: "/cooperative/shares" },
-  { key: "agri", icon: Sprout, to: null },
+  { key: "agri", icon: Sprout, to: "/cooperative/agri" },
   { key: "production", icon: Factory, to: null },
   { key: "finance", icon: Landmark, to: "/finance" },
   { key: "payments", icon: Wallet, to: null },

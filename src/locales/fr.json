@@ -1976,6 +1976,32 @@
       "recorded": "Contribution comptabilisée",
       "valueSaved": "Valeur enregistrée",
       "invalidValue": "Entrez une valeur supérieure à zéro"
+    },
+    "agriPage": {
+      "products": "Produits et prix unitaires",
+      "productName": "Produit",
+      "unit": "Unité",
+      "unitHint": "ex. litres, kg",
+      "pricePerUnit": "Prix / unité",
+      "saveProduct": "Enregistrer le produit",
+      "productSaved": "Produit enregistré",
+      "priceHint": "Un prix fixe par unité et par produit. Sa modification ne change pas les livraisons passées.",
+      "active": "Actif",
+      "inactive": "Inactif",
+      "selectMemberProduct": "Choisissez d'abord un membre et un produit",
+      "selectMember": "Choisissez d'abord un membre",
+      "deliveryRecorded": "Livraison comptabilisée",
+      "paymentRecorded": "Paiement comptabilisé",
+      "owedToMember": "Dû au membre",
+      "recordDelivery": "Enregistrer une livraison",
+      "selectProduct": "Choisir un produit",
+      "product": "Produit",
+      "quantity": "Quantité",
+      "date": "Date",
+      "deliveries": "Livraisons",
+      "payMember": "Payer le membre",
+      "payments": "Paiements effectués",
+      "reversed": "Annulé"
     }
   },
   "orgTerms": {

@@ -1974,6 +1974,32 @@
       "recorded": "Umusanzu wanditswe mu bitabo",
       "valueSaved": "Agaciro bibitswe",
       "invalidValue": "Andika agaciro karenze zeru"
+    },
+    "agriPage": {
+      "products": "Ibicuruzwa n'ibiciro kuri buri gipimo",
+      "productName": "Icyo gitiweho",
+      "unit": "Igipimo",
+      "unitHint": "urugero: litiro, kg",
+      "pricePerUnit": "Igiciro / igipimo",
+      "saveProduct": "Bika ibicuruzwa",
+      "productSaved": "Ibicuruzwa bibitswe",
+      "priceHint": "Igiciro kimwe kuri buri gipimo kuri buri gicuruzwa. Guhindura ntibihindura ibyatanzwe mbere.",
+      "active": "Birakora",
+      "inactive": "Ntibikora",
+      "selectMemberProduct": "Banza uhitemo umunyamuryango n'igicuruzwa",
+      "selectMember": "Banza uhitemo umunyamuryango",
+      "deliveryRecorded": "Ibyatanzwe byanditswe mu bitabo",
+      "paymentRecorded": "Kwishyura byanditswe mu bitabo",
+      "owedToMember": "Amafaranga abereye umunyamuryango",
+      "recordDelivery": "Andika ibyatanzwe",
+      "selectProduct": "Hitamo igicuruzwa",
+      "product": "Igicuruzwa",
+      "quantity": "Inganyi",
+      "date": "Itariki",
+      "deliveries": "Ibyatanzwe",
+      "payMember": "Ishyura umunyamuryango",
+      "payments": "Amafaranga yishyuwe",
+      "reversed": "Byahagaritswe"
     }
   },
   "orgTerms": {

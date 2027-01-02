@@ -1975,6 +1975,32 @@
       "recorded": "Mchango umerekodiwa kwenye daftari",
       "valueSaved": "Thamani imehifadhiwa",
       "invalidValue": "Weka thamani kubwa kuliko sifuri"
+    },
+    "agriPage": {
+      "products": "Bidhaa na bei kwa kila kipimo",
+      "productName": "Bidhaa",
+      "unit": "Kipimo",
+      "unitHint": "mfano: lita, kg",
+      "pricePerUnit": "Bei / kipimo",
+      "saveProduct": "Hifadhi bidhaa",
+      "productSaved": "Bidhaa imehifadhiwa",
+      "priceHint": "Bei moja kwa kila kipimo kwa kila bidhaa. Kubadilisha hakubadili utoaji uliopita.",
+      "active": "Inatumika",
+      "inactive": "Haitumiki",
+      "selectMemberProduct": "Chagua mwanachama na bidhaa kwanza",
+      "selectMember": "Chagua mwanachama kwanza",
+      "deliveryRecorded": "Utoaji umerekodiwa kwenye daftari",
+      "paymentRecorded": "Malipo yamerekodiwa kwenye daftari",
+      "owedToMember": "Denari ya mwanachama",
+      "recordDelivery": "Rekodi utoaji",
+      "selectProduct": "Chagua bidhaa",
+      "product": "Bidhaa",
+      "quantity": "Idadi",
+      "date": "Tarehe",
+      "deliveries": "Utoaji",
+      "payMember": "Lipa mwanachama",
+      "payments": "Malipo yaliyofanywa",
+      "reversed": "Imefutwa"
     }
   },
   "orgTerms": {
