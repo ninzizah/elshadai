@@ -2001,6 +2001,16 @@
       "payMember": "Lipa mwanachama",
       "payments": "Malipo yaliyofanywa",
       "reversed": "Imefutwa"
+    },
+    "paymentsPage": {
+      "owedByMember": "Denari ya mwanachama kwa ushirika",
+      "recordAdvance": "Toa mkopo wa muda",
+      "recordRepayment": "Rekodi marejesho",
+      "advanceRecorded": "Mkopo umerekodiwa kwenye daftari",
+      "repaymentRecorded": "Marejesho yamerekodiwa kwenye daftari",
+      "advances": "Mikopo iliyotolewa",
+      "repayments": "Marejesho yaliyopokelewa",
+      "reversed": "Imefutwa"
     }
   },
   "orgTerms": {

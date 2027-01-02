@@ -49,6 +49,7 @@ import {
   Handshake,
   Coins,
   Sprout,
+  HandCoins,
 } from "lucide-react";
 import { useMe } from "@/hooks/useDepartments";
 import { ForcePasswordChange } from "@/components/force-password-change";
@@ -107,6 +108,12 @@ function useNav(): NavItem[] {
       to: "/cooperative/agri",
       label: t("cooperative.agri"),
       icon: Sprout,
+      group: "cooperative",
+    },
+    {
+      to: "/cooperative/payments",
+      label: t("cooperative.payments"),
+      icon: HandCoins,
       group: "cooperative",
     },
     {

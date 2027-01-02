@@ -2002,6 +2002,16 @@
       "payMember": "Pay member",
       "payments": "Payments made",
       "reversed": "Reversed"
+    },
+    "paymentsPage": {
+      "owedByMember": "Owed back by member",
+      "recordAdvance": "Give advance",
+      "recordRepayment": "Record repayment",
+      "advanceRecorded": "Advance posted to the ledger",
+      "repaymentRecorded": "Repayment posted to the ledger",
+      "advances": "Advances given",
+      "repayments": "Repayments received",
+      "reversed": "Reversed"
     }
   },
   "orgTerms": {

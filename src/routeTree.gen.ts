@@ -65,6 +65,7 @@ import { Route as AuthenticatedChurchWorshipProjectorRouteImport } from './route
 import { Route as AuthenticatedConstructionIdRouteImport } from './routes/_authenticated/construction_.$id'
 import { Route as AuthenticatedCooperativeAgriRouteImport } from './routes/_authenticated/cooperative_.agri'
 import { Route as AuthenticatedCooperativeMembersRouteImport } from './routes/_authenticated/cooperative_.members'
+import { Route as AuthenticatedCooperativePaymentsRouteImport } from './routes/_authenticated/cooperative_.payments'
 import { Route as AuthenticatedCooperativeSharesRouteImport } from './routes/_authenticated/cooperative_.shares'
 import { Route as AuthenticatedCustomersIdRouteImport } from './routes/_authenticated/customers_.$id'
 import { Route as AuthenticatedInventoryIdRouteImport } from './routes/_authenticated/inventory_.$id'
@@ -374,6 +375,12 @@ const AuthenticatedCooperativeMembersRoute =
     path: '/cooperative/members',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedCooperativePaymentsRoute =
+  AuthenticatedCooperativePaymentsRouteImport.update({
+    id: '/cooperative_/payments',
+    path: '/cooperative/payments',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedCooperativeSharesRoute =
   AuthenticatedCooperativeSharesRouteImport.update({
     id: '/cooperative_/shares',
@@ -467,6 +474,7 @@ export interface FileRoutesByFullPath {
   '/construction/$id': typeof AuthenticatedConstructionIdRoute
   '/cooperative/agri': typeof AuthenticatedCooperativeAgriRoute
   '/cooperative/members': typeof AuthenticatedCooperativeMembersRoute
+  '/cooperative/payments': typeof AuthenticatedCooperativePaymentsRoute
   '/cooperative/shares': typeof AuthenticatedCooperativeSharesRoute
   '/customers/$id': typeof AuthenticatedCustomersIdRoute
   '/inventory/$id': typeof AuthenticatedInventoryIdRoute
@@ -529,6 +537,7 @@ export interface FileRoutesByTo {
   '/construction/$id': typeof AuthenticatedConstructionIdRoute
   '/cooperative/agri': typeof AuthenticatedCooperativeAgriRoute
   '/cooperative/members': typeof AuthenticatedCooperativeMembersRoute
+  '/cooperative/payments': typeof AuthenticatedCooperativePaymentsRoute
   '/cooperative/shares': typeof AuthenticatedCooperativeSharesRoute
   '/customers/$id': typeof AuthenticatedCustomersIdRoute
   '/inventory/$id': typeof AuthenticatedInventoryIdRoute
@@ -594,6 +603,7 @@ export interface FileRoutesById {
   '/_authenticated/construction_/$id': typeof AuthenticatedConstructionIdRoute
   '/_authenticated/cooperative_/agri': typeof AuthenticatedCooperativeAgriRoute
   '/_authenticated/cooperative_/members': typeof AuthenticatedCooperativeMembersRoute
+  '/_authenticated/cooperative_/payments': typeof AuthenticatedCooperativePaymentsRoute
   '/_authenticated/cooperative_/shares': typeof AuthenticatedCooperativeSharesRoute
   '/_authenticated/customers_/$id': typeof AuthenticatedCustomersIdRoute
   '/_authenticated/inventory_/$id': typeof AuthenticatedInventoryIdRoute
@@ -659,6 +669,7 @@ export interface FileRouteTypes {
     | '/construction/$id'
     | '/cooperative/agri'
     | '/cooperative/members'
+    | '/cooperative/payments'
     | '/cooperative/shares'
     | '/customers/$id'
     | '/inventory/$id'
@@ -721,6 +732,7 @@ export interface FileRouteTypes {
     | '/construction/$id'
     | '/cooperative/agri'
     | '/cooperative/members'
+    | '/cooperative/payments'
     | '/cooperative/shares'
     | '/customers/$id'
     | '/inventory/$id'
@@ -785,6 +797,7 @@ export interface FileRouteTypes {
     | '/_authenticated/construction_/$id'
     | '/_authenticated/cooperative_/agri'
     | '/_authenticated/cooperative_/members'
+    | '/_authenticated/cooperative_/payments'
     | '/_authenticated/cooperative_/shares'
     | '/_authenticated/customers_/$id'
     | '/_authenticated/inventory_/$id'
@@ -1196,6 +1209,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCooperativeMembersRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/cooperative_/payments': {
+      id: '/_authenticated/cooperative_/payments'
+      path: '/cooperative/payments'
+      fullPath: '/cooperative/payments'
+      preLoaderRoute: typeof AuthenticatedCooperativePaymentsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/cooperative_/shares': {
       id: '/_authenticated/cooperative_/shares'
       path: '/cooperative/shares'
@@ -1288,6 +1308,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedConstructionIdRoute: typeof AuthenticatedConstructionIdRoute
   AuthenticatedCooperativeAgriRoute: typeof AuthenticatedCooperativeAgriRoute
   AuthenticatedCooperativeMembersRoute: typeof AuthenticatedCooperativeMembersRoute
+  AuthenticatedCooperativePaymentsRoute: typeof AuthenticatedCooperativePaymentsRoute
   AuthenticatedCooperativeSharesRoute: typeof AuthenticatedCooperativeSharesRoute
   AuthenticatedCustomersIdRoute: typeof AuthenticatedCustomersIdRoute
   AuthenticatedInventoryIdRoute: typeof AuthenticatedInventoryIdRoute
@@ -1348,6 +1369,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedConstructionIdRoute: AuthenticatedConstructionIdRoute,
   AuthenticatedCooperativeAgriRoute: AuthenticatedCooperativeAgriRoute,
   AuthenticatedCooperativeMembersRoute: AuthenticatedCooperativeMembersRoute,
+  AuthenticatedCooperativePaymentsRoute: AuthenticatedCooperativePaymentsRoute,
   AuthenticatedCooperativeSharesRoute: AuthenticatedCooperativeSharesRoute,
   AuthenticatedCustomersIdRoute: AuthenticatedCustomersIdRoute,
   AuthenticatedInventoryIdRoute: AuthenticatedInventoryIdRoute,

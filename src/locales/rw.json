@@ -2000,6 +2000,16 @@
       "payMember": "Ishyura umunyamuryango",
       "payments": "Amafaranga yishyuwe",
       "reversed": "Byahagaritswe"
+    },
+    "paymentsPage": {
+      "owedByMember": "Amafaranga umunyamuryango abereye koperative",
+      "recordAdvance": "Iha inguzanyo y'igihe gito",
+      "recordRepayment": "Andika gusubiza",
+      "advanceRecorded": "Inguzanyo yanditswe mu bitabo",
+      "repaymentRecorded": "Gusubiza byanditswe mu bitabo",
+      "advances": "Inguzanyo zihawe",
+      "repayments": "Amafaranga yasubijwe",
+      "reversed": "Byahagaritswe"
     }
   },
   "orgTerms": {

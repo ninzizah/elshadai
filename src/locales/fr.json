@@ -2002,6 +2002,16 @@
       "payMember": "Payer le membre",
       "payments": "Paiements effectués",
       "reversed": "Annulé"
+    },
+    "paymentsPage": {
+      "owedByMember": "Dû par le membre",
+      "recordAdvance": "Accorder une avance",
+      "recordRepayment": "Enregistrer un remboursement",
+      "advanceRecorded": "Avance comptabilisée",
+      "repaymentRecorded": "Remboursement comptabilisé",
+      "advances": "Avances accordées",
+      "repayments": "Remboursements reçus",
+      "reversed": "Annulé"
     }
   },
   "orgTerms": {
