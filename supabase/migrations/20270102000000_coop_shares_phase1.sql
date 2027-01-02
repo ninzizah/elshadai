@@ -1,4 +1,4 @@
-CREATE TABLE public.coop_share_settings (
+CREATE TABLE IF NOT EXISTS public.coop_share_settings (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   business_id uuid NOT NULL UNIQUE REFERENCES public.businesses(id),
   share_value numeric NOT NULL DEFAULT 10000 CHECK (share_value > 0),
@@ -8,7 +8,7 @@ CREATE TABLE public.coop_share_settings (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
-CREATE TABLE public.coop_share_contributions (
+CREATE TABLE IF NOT EXISTS public.coop_share_contributions (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   business_id uuid NOT NULL REFERENCES public.businesses(id),
   member_id uuid NOT NULL REFERENCES public.coop_members(id),
@@ -32,8 +32,8 @@ CREATE TABLE public.coop_share_contributions (
     OR (kind <> 'share' AND share_count IS NULL AND share_value_at_posting IS NULL)
   )
 );
-CREATE INDEX coop_share_contributions_biz_member ON public.coop_share_contributions (business_id, member_id, contribution_date DESC);
-CREATE INDEX coop_share_contributions_entry ON public.coop_share_contributions (entry_id);
+CREATE INDEX IF NOT EXISTS coop_share_contributions_biz_member ON public.coop_share_contributions (business_id, member_id, contribution_date DESC);
+CREATE INDEX IF NOT EXISTS coop_share_contributions_entry ON public.coop_share_contributions (entry_id);
 
 GRANT SELECT ON public.coop_share_settings TO authenticated;
 GRANT SELECT ON public.coop_share_contributions TO authenticated;
@@ -43,21 +43,29 @@ REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public.coop_share_settings, public.co
 
 ALTER TABLE public.coop_share_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.coop_share_contributions ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS coop_share_settings_select ON public.coop_share_settings;
 CREATE POLICY coop_share_settings_select ON public.coop_share_settings FOR SELECT TO authenticated
   USING (business_id = public.gl_owner_business_id());
+DROP POLICY IF EXISTS coop_share_contributions_select ON public.coop_share_contributions;
 CREATE POLICY coop_share_contributions_select ON public.coop_share_contributions FOR SELECT TO authenticated
   USING (business_id = public.gl_owner_business_id());
 
+DROP TRIGGER IF EXISTS org_type_gate ON public.coop_share_settings;
 CREATE TRIGGER org_type_gate BEFORE INSERT OR UPDATE ON public.coop_share_settings
   FOR EACH ROW EXECUTE FUNCTION private.tg_require_org_type('cooperative');
+DROP TRIGGER IF EXISTS org_type_gate ON public.coop_share_contributions;
 CREATE TRIGGER org_type_gate BEFORE INSERT OR UPDATE ON public.coop_share_contributions
   FOR EACH ROW EXECUTE FUNCTION private.tg_require_org_type('cooperative');
+DROP TRIGGER IF EXISTS auditor_readonly_guard ON public.coop_share_settings;
 CREATE TRIGGER auditor_readonly_guard BEFORE INSERT OR UPDATE OR DELETE ON public.coop_share_settings
   FOR EACH ROW EXECUTE FUNCTION private.tg_auditor_readonly_guard();
+DROP TRIGGER IF EXISTS auditor_readonly_guard ON public.coop_share_contributions;
 CREATE TRIGGER auditor_readonly_guard BEFORE INSERT OR UPDATE OR DELETE ON public.coop_share_contributions
   FOR EACH ROW EXECUTE FUNCTION private.tg_auditor_readonly_guard();
+DROP TRIGGER IF EXISTS audit_financial_row ON public.coop_share_settings;
 CREATE TRIGGER audit_financial_row AFTER INSERT OR UPDATE ON public.coop_share_settings
   FOR EACH ROW EXECUTE FUNCTION private.audit_financial_row();
+DROP TRIGGER IF EXISTS audit_financial_row ON public.coop_share_contributions;
 CREATE TRIGGER audit_financial_row AFTER INSERT OR UPDATE ON public.coop_share_contributions
   FOR EACH ROW EXECUTE FUNCTION private.audit_financial_row();
 
