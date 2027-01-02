@@ -28,6 +28,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useOrgType } from "@/hooks/useBusiness";
+import { orgAllows } from "@/lib/org-types";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -536,6 +538,7 @@ const COOP_MODULES = [
 
 function CoopRoadmap() {
   const { t } = useTranslation();
+  const { org } = useOrgType();
   return (
     <Card>
       <CardHeader>
@@ -555,8 +558,9 @@ function CoopRoadmap() {
               <p className="mt-1 text-sm text-muted-foreground">{t(`cooperative.${m.key}Desc`)}</p>
             </div>
           );
-          return m.to ? (
-            <Link key={m.key} to={m.to}>
+          const canOpen = !!m.to && orgAllows(org, m.to);
+          return canOpen ? (
+            <Link key={m.key} to={m.to!}>
               {body}
             </Link>
           ) : (
