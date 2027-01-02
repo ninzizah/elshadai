@@ -32,6 +32,7 @@ import {
   Wheat,
   Landmark,
   Boxes,
+  Factory,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -108,6 +109,12 @@ function useNav(): NavItem[] {
       to: "/cooperative/agri",
       label: t("cooperative.agri"),
       icon: Sprout,
+      group: "cooperative",
+    },
+    {
+      to: "/cooperative/production",
+      label: t("cooperative.production"),
+      icon: Factory,
       group: "cooperative",
     },
     {

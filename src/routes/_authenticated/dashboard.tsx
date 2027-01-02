@@ -527,7 +527,7 @@ const COOP_MODULES = [
   { key: "members", to: "/cooperative/members", ready: true },
   { key: "shares", to: "/cooperative/shares", ready: true },
   { key: "agri", to: "/cooperative/agri", ready: true },
-  { key: "production", to: null, ready: false },
+  { key: "production", to: "/cooperative/production", ready: true },
   { key: "finance", to: "/finance", ready: true },
   { key: "payments", to: "/cooperative/payments", ready: true },
   { key: "stock", to: "/assets", ready: true },
