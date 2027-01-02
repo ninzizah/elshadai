@@ -54,7 +54,7 @@ const MODULES: ModuleTile[] = [
   { key: "finance", icon: Landmark, to: "/finance" },
   { key: "payments", icon: Wallet, to: "/cooperative/payments" },
   { key: "stock", icon: Boxes, to: "/assets" },
-  { key: "governance", icon: CalendarCheck, to: null },
+  { key: "governance", icon: CalendarCheck, to: "/cooperative/governance" },
   { key: "reports", icon: BarChart3, to: "/reports" },
   { key: "settings", icon: Settings, to: "/settings" },
 ];

@@ -89,6 +89,7 @@ export const ORG_CONFIG: Record<OrgType, OrgConfig> = {
       "/cooperative/shares",
       "/cooperative/agri",
       "/cooperative/production",
+      "/cooperative/governance",
       "/cooperative/payments",
       "/expenses",
       "/reports",

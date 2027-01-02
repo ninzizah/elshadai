@@ -2043,6 +2043,75 @@
       "saleRecorded": "Sale posted to the ledger",
       "finishedSales": "Finished goods sales",
       "reversed": "Reversed"
+    },
+    "governancePage": {
+      "meetings": "Meetings",
+      "cancelled": "Cancelled",
+      "status": {
+        "planned": "Planned",
+        "held": "Held",
+        "cancelled": "Cancelled"
+      },
+      "type": {
+        "general_assembly": "General assembly",
+        "board": "Board",
+        "committee": "Committee"
+      },
+      "quorum": "Quorum",
+      "title": "Title",
+      "meetingType": "Meeting type",
+      "location": "Location",
+      "schedule": "Schedule meeting",
+      "details": "Details",
+      "attended": "Attended",
+      "minutes": "Minutes",
+      "finalize": "Finalize minutes",
+      "cancelMeeting": "Cancel meeting",
+      "attendance": "Attendance",
+      "proxyFor": "Proxy for",
+      "checkIn": "Check in member",
+      "selectMember": "Choose a member",
+      "present": "Present",
+      "recordResolution": "Record resolution",
+      "needHeldMeeting": "Finalize the meeting minutes before recording resolutions",
+      "resolutionKind": "Kind",
+      "kind": {
+        "ordinary": "Ordinary",
+        "special": "Special",
+        "election": "Election",
+        "financial": "Financial"
+      },
+      "outcomeLabel": "Outcome",
+      "outcome": {
+        "passed": "Passed",
+        "rejected": "Rejected",
+        "deferred": "Deferred"
+      },
+      "minutesExcerpt": "Minutes excerpt",
+      "motion": "Motion",
+      "votes": "Votes (yes / no / abstain)",
+      "noVote": "No vote",
+      "vote": {
+        "yes": "Yes",
+        "no": "No",
+        "abstain": "Abstain"
+      },
+      "resolutions": "Resolutions",
+      "appointOfficer": "Appoint officer",
+      "positionLabel": "Position",
+      "position": {
+        "chairperson": "Chairperson",
+        "treasurer": "Treasurer",
+        "secretary": "Secretary",
+        "committee_member": "Committee member"
+      },
+      "passedResolution": "Passed resolution",
+      "selectResolution": "Choose a passed resolution",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "officerTerms": "Officer terms",
+      "endTerm": "End term",
+      "reversed": "Reversed"
     }
   },
   "orgTerms": {

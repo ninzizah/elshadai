@@ -118,6 +118,12 @@ function useNav(): NavItem[] {
       group: "cooperative",
     },
     {
+      to: "/cooperative/governance",
+      label: t("cooperative.governance"),
+      icon: CalendarCheck,
+      group: "cooperative",
+    },
+    {
       to: "/cooperative/payments",
       label: t("cooperative.payments"),
       icon: HandCoins,

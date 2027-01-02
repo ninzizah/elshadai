@@ -64,6 +64,7 @@ import { Route as AuthenticatedChurchWorshipDisplayRouteImport } from './routes/
 import { Route as AuthenticatedChurchWorshipProjectorRouteImport } from './routes/_authenticated/church-worship_.projector'
 import { Route as AuthenticatedConstructionIdRouteImport } from './routes/_authenticated/construction_.$id'
 import { Route as AuthenticatedCooperativeAgriRouteImport } from './routes/_authenticated/cooperative_.agri'
+import { Route as AuthenticatedCooperativeGovernanceRouteImport } from './routes/_authenticated/cooperative_.governance'
 import { Route as AuthenticatedCooperativeMembersRouteImport } from './routes/_authenticated/cooperative_.members'
 import { Route as AuthenticatedCooperativePaymentsRouteImport } from './routes/_authenticated/cooperative_.payments'
 import { Route as AuthenticatedCooperativeProductionRouteImport } from './routes/_authenticated/cooperative_.production'
@@ -370,6 +371,12 @@ const AuthenticatedCooperativeAgriRoute =
     path: '/cooperative/agri',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedCooperativeGovernanceRoute =
+  AuthenticatedCooperativeGovernanceRouteImport.update({
+    id: '/cooperative_/governance',
+    path: '/cooperative/governance',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedCooperativeMembersRoute =
   AuthenticatedCooperativeMembersRouteImport.update({
     id: '/cooperative_/members',
@@ -480,6 +487,7 @@ export interface FileRoutesByFullPath {
   '/church-worship/projector': typeof AuthenticatedChurchWorshipProjectorRoute
   '/construction/$id': typeof AuthenticatedConstructionIdRoute
   '/cooperative/agri': typeof AuthenticatedCooperativeAgriRoute
+  '/cooperative/governance': typeof AuthenticatedCooperativeGovernanceRoute
   '/cooperative/members': typeof AuthenticatedCooperativeMembersRoute
   '/cooperative/payments': typeof AuthenticatedCooperativePaymentsRoute
   '/cooperative/production': typeof AuthenticatedCooperativeProductionRoute
@@ -544,6 +552,7 @@ export interface FileRoutesByTo {
   '/church-worship/projector': typeof AuthenticatedChurchWorshipProjectorRoute
   '/construction/$id': typeof AuthenticatedConstructionIdRoute
   '/cooperative/agri': typeof AuthenticatedCooperativeAgriRoute
+  '/cooperative/governance': typeof AuthenticatedCooperativeGovernanceRoute
   '/cooperative/members': typeof AuthenticatedCooperativeMembersRoute
   '/cooperative/payments': typeof AuthenticatedCooperativePaymentsRoute
   '/cooperative/production': typeof AuthenticatedCooperativeProductionRoute
@@ -611,6 +620,7 @@ export interface FileRoutesById {
   '/_authenticated/church-worship_/projector': typeof AuthenticatedChurchWorshipProjectorRoute
   '/_authenticated/construction_/$id': typeof AuthenticatedConstructionIdRoute
   '/_authenticated/cooperative_/agri': typeof AuthenticatedCooperativeAgriRoute
+  '/_authenticated/cooperative_/governance': typeof AuthenticatedCooperativeGovernanceRoute
   '/_authenticated/cooperative_/members': typeof AuthenticatedCooperativeMembersRoute
   '/_authenticated/cooperative_/payments': typeof AuthenticatedCooperativePaymentsRoute
   '/_authenticated/cooperative_/production': typeof AuthenticatedCooperativeProductionRoute
@@ -678,6 +688,7 @@ export interface FileRouteTypes {
     | '/church-worship/projector'
     | '/construction/$id'
     | '/cooperative/agri'
+    | '/cooperative/governance'
     | '/cooperative/members'
     | '/cooperative/payments'
     | '/cooperative/production'
@@ -742,6 +753,7 @@ export interface FileRouteTypes {
     | '/church-worship/projector'
     | '/construction/$id'
     | '/cooperative/agri'
+    | '/cooperative/governance'
     | '/cooperative/members'
     | '/cooperative/payments'
     | '/cooperative/production'
@@ -808,6 +820,7 @@ export interface FileRouteTypes {
     | '/_authenticated/church-worship_/projector'
     | '/_authenticated/construction_/$id'
     | '/_authenticated/cooperative_/agri'
+    | '/_authenticated/cooperative_/governance'
     | '/_authenticated/cooperative_/members'
     | '/_authenticated/cooperative_/payments'
     | '/_authenticated/cooperative_/production'
@@ -1215,6 +1228,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCooperativeAgriRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/cooperative_/governance': {
+      id: '/_authenticated/cooperative_/governance'
+      path: '/cooperative/governance'
+      fullPath: '/cooperative/governance'
+      preLoaderRoute: typeof AuthenticatedCooperativeGovernanceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/cooperative_/members': {
       id: '/_authenticated/cooperative_/members'
       path: '/cooperative/members'
@@ -1327,6 +1347,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedChurchWorshipProjectorRoute: typeof AuthenticatedChurchWorshipProjectorRoute
   AuthenticatedConstructionIdRoute: typeof AuthenticatedConstructionIdRoute
   AuthenticatedCooperativeAgriRoute: typeof AuthenticatedCooperativeAgriRoute
+  AuthenticatedCooperativeGovernanceRoute: typeof AuthenticatedCooperativeGovernanceRoute
   AuthenticatedCooperativeMembersRoute: typeof AuthenticatedCooperativeMembersRoute
   AuthenticatedCooperativePaymentsRoute: typeof AuthenticatedCooperativePaymentsRoute
   AuthenticatedCooperativeProductionRoute: typeof AuthenticatedCooperativeProductionRoute
@@ -1389,6 +1410,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
     AuthenticatedChurchWorshipProjectorRoute,
   AuthenticatedConstructionIdRoute: AuthenticatedConstructionIdRoute,
   AuthenticatedCooperativeAgriRoute: AuthenticatedCooperativeAgriRoute,
+  AuthenticatedCooperativeGovernanceRoute:
+    AuthenticatedCooperativeGovernanceRoute,
   AuthenticatedCooperativeMembersRoute: AuthenticatedCooperativeMembersRoute,
   AuthenticatedCooperativePaymentsRoute: AuthenticatedCooperativePaymentsRoute,
   AuthenticatedCooperativeProductionRoute:

@@ -2042,6 +2042,75 @@
       "saleRecorded": "Uuzaji umerekodiwa kwenye daftari",
       "finishedSales": "Mauzo ya bidhaa zilizokamilika",
       "reversed": "Imefutwa"
+    },
+    "governancePage": {
+      "meetings": "Mikutano",
+      "cancelled": "Imefutwa",
+      "status": {
+        "planned": "Imepangwa",
+        "held": "Imefanyika",
+        "cancelled": "Imefutwa"
+      },
+      "type": {
+        "general_assembly": "Mkutano mkuu",
+        "board": "Bodi",
+        "committee": "Kamati"
+      },
+      "quorum": "Idadi ya chini",
+      "title": "Kichwa",
+      "meetingType": "Aina ya mkutano",
+      "location": "Mahali",
+      "schedule": "Panga mkutano",
+      "details": "Maelezo",
+      "attended": "Waliohudhuria",
+      "minutes": "Dakika za mkutano",
+      "finalize": "Kamilisha dakika",
+      "cancelMeeting": "Futa mkutano",
+      "attendance": "Mahudhurio",
+      "proxyFor": "Mwakilishi wa",
+      "checkIn": "Rekodi mahudhurio",
+      "selectMember": "Chagua mwanachama",
+      "present": "Yupo",
+      "recordResolution": "Rekodi azimio",
+      "needHeldMeeting": "Kamilisha dakika za mkutano kabla ya kurekodi azimio",
+      "resolutionKind": "Aina",
+      "kind": {
+        "ordinary": "Ya kawaida",
+        "special": "Maalum",
+        "election": "Uchaguzi",
+        "financial": "Kifedha"
+      },
+      "outcomeLabel": "Uamuzi",
+      "outcome": {
+        "passed": "Imekubaliwa",
+        "rejected": "Imekataliwa",
+        "deferred": "Imeahirishwa"
+      },
+      "minutesExcerpt": "Dondoo la dakika",
+      "motion": "Pendekezo",
+      "votes": "Kura (ndiyo / hapana / hg)",
+      "noVote": "Hakuna kura",
+      "vote": {
+        "yes": "Ndiyo",
+        "no": "Hapana",
+        "abstain": "Kujizuia"
+      },
+      "resolutions": "Maazimio",
+      "appointOfficer": "Teua afisa",
+      "positionLabel": "Wadhifa",
+      "position": {
+        "chairperson": "Mwenyekiti",
+        "treasurer": "Mhasibu",
+        "secretary": "Katibu",
+        "committee_member": "Mwanakamati"
+      },
+      "passedResolution": "Azimio lililokubaliwa",
+      "selectResolution": "Chagua azimio lililokubaliwa",
+      "startDate": "Tarehe ya kuanza",
+      "endDate": "Tarehe ya kumaliza",
+      "officerTerms": "Mihula ya afisa",
+      "endTerm": "Maliza muhula",
+      "reversed": "Imefutwa"
     }
   },
   "orgTerms": {

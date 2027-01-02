@@ -2043,6 +2043,75 @@
       "saleRecorded": "Vente comptabilisée",
       "finishedSales": "Ventes de produits finis",
       "reversed": "Annulé"
+    },
+    "governancePage": {
+      "meetings": "Réunions",
+      "cancelled": "Annulée",
+      "status": {
+        "planned": "Prévue",
+        "held": "Tenue",
+        "cancelled": "Annulée"
+      },
+      "type": {
+        "general_assembly": "Assemblée générale",
+        "board": "Conseil",
+        "committee": "Comité"
+      },
+      "quorum": "Quorum",
+      "title": "Titre",
+      "meetingType": "Type de réunion",
+      "location": "Lieu",
+      "schedule": "Planifier la réunion",
+      "details": "Détails",
+      "attended": "Présents",
+      "minutes": "Procès-verbal",
+      "finalize": "Clôturer le procès-verbal",
+      "cancelMeeting": "Annuler la réunion",
+      "attendance": "Présence",
+      "proxyFor": "Procuration pour",
+      "checkIn": "Enregistrer la présence",
+      "selectMember": "Choisir un membre",
+      "present": "Présent",
+      "recordResolution": "Enregistrer une résolution",
+      "needHeldMeeting": "Clôturez le procès-verbal avant d'enregistrer une résolution",
+      "resolutionKind": "Type",
+      "kind": {
+        "ordinary": "Ordinaire",
+        "special": "Spéciale",
+        "election": "Élection",
+        "financial": "Financière"
+      },
+      "outcomeLabel": "Décision",
+      "outcome": {
+        "passed": "Adoptée",
+        "rejected": "Rejetée",
+        "deferred": "Reportée"
+      },
+      "minutesExcerpt": "Extrait du procès-verbal",
+      "motion": "Motion",
+      "votes": "Votes (oui / non / abstention)",
+      "noVote": "Pas de vote",
+      "vote": {
+        "yes": "Oui",
+        "no": "Non",
+        "abstain": "Abstention"
+      },
+      "resolutions": "Résolutions",
+      "appointOfficer": "Nommer un responsable",
+      "positionLabel": "Fonction",
+      "position": {
+        "chairperson": "Président",
+        "treasurer": "Trésorier",
+        "secretary": "Secrétaire",
+        "committee_member": "Membre du comité"
+      },
+      "passedResolution": "Résolution adoptée",
+      "selectResolution": "Choisir une résolution adoptée",
+      "startDate": "Date de début",
+      "endDate": "Date de fin",
+      "officerTerms": "Mandats",
+      "endTerm": "Terminer le mandat",
+      "reversed": "Annulé"
     }
   },
   "orgTerms": {

@@ -2041,6 +2041,75 @@
       "saleRecorded": "Igurisha ryanditswe mu bitabo",
       "finishedSales": "Ibigurishwa by'ibyakozwe",
       "reversed": "Byahagaritswe"
+    },
+    "governancePage": {
+      "meetings": "Inama",
+      "cancelled": "Byahagaritswe",
+      "status": {
+        "planned": "Iteganywa",
+        "held": "Yabaye",
+        "cancelled": "Byahagaritswe"
+      },
+      "type": {
+        "general_assembly": "Inama rusange",
+        "board": "Inama y'ubuyobozi",
+        "committee": "Komite"
+      },
+      "quorum": "Umubare ntarengwa",
+      "title": "Umutwe",
+      "meetingType": "Ubwoko bw'inama",
+      "location": "Aho ibera",
+      "schedule": "Teganya inama",
+      "details": "Ibisobanuro",
+      "attended": "Bitabiriye",
+      "minutes": "Inyandiko y'inama",
+      "finalize": "Soza inyandiko y'inama",
+      "cancelMeeting": "Hagarika inama",
+      "attendance": "Ubwitabire",
+      "proxyFor": "Uhagarariye",
+      "checkIn": "Andika ukubitabiriye",
+      "selectMember": "Hitamo umunyamuryango",
+      "present": "Yitabiriye",
+      "recordResolution": "Andika icyemezo",
+      "needHeldMeeting": "Soza inyandiko y'inama mbere yo kwandika icyemezo",
+      "resolutionKind": "Ubwoko",
+      "kind": {
+        "ordinary": "Ibisanzwe",
+        "special": "Idasanzwe",
+        "election": "Amatora",
+        "financial": "Imari"
+      },
+      "outcomeLabel": "Icyemezo",
+      "outcome": {
+        "passed": "Cyemejwe",
+        "rejected": "Cyanzwe",
+        "deferred": "Cyahujewe"
+      },
+      "minutesExcerpt": "Igice cy'inyandiko",
+      "motion": "Icyifuzo",
+      "votes": "Amajwi (yego / oya / nta jwi)",
+      "noVote": "Nta jwi",
+      "vote": {
+        "yes": "Yego",
+        "no": "Oya",
+        "abstain": "Nta jwi"
+      },
+      "resolutions": "Ibyemezo",
+      "appointOfficer": "Shyiraho umuyobozi",
+      "positionLabel": "Umwanya",
+      "position": {
+        "chairperson": "Perezida",
+        "treasurer": "Umubitsi",
+        "secretary": "Umunyamabanga",
+        "committee_member": "Umunyamuryango wa komite"
+      },
+      "passedResolution": "Icyemezo cyemejwe",
+      "selectResolution": "Hitamo icyemezo cyemejwe",
+      "startDate": "Itariki yo gutangira",
+      "endDate": "Itariki yo gusoza",
+      "officerTerms": "Manda z'abayobozi",
+      "endTerm": "Soza manda",
+      "reversed": "Byahagaritswe"
     }
   },
   "orgTerms": {

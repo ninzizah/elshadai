@@ -531,7 +531,7 @@ const COOP_MODULES = [
   { key: "finance", to: "/finance", ready: true },
   { key: "payments", to: "/cooperative/payments", ready: true },
   { key: "stock", to: "/assets", ready: true },
-  { key: "governance", to: null, ready: false },
+  { key: "governance", to: "/cooperative/governance", ready: true },
   { key: "reports", to: "/reports", ready: true },
   { key: "settings", to: "/settings", ready: true },
 ] as const;
