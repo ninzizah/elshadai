@@ -1942,6 +1942,38 @@
         "update": "Yahinduwe",
         "delete": "Yasibwe"
       }
+    },
+    "sharesPage": {
+      "shareValue": "Agaciro ry’ishe",
+      "currentValue": "Agaciro ry’ishe ubu",
+      "newValue": "Agaciro gishya",
+      "saveValue": "Bika agaciro",
+      "shareValueHint": "Agaciro kamwe kuri buri she muri iyi cooperative. Guhindura ntibihindura ibyanditswe mbere.",
+      "recordTitle": "Andika umusanzu",
+      "member": "Umunyamuryango",
+      "selectMember": "Hitamo umunyamuryango",
+      "kind": "Ubwoko",
+      "kindShare": "Kugura ishe",
+      "kindRegular": "Umusanzu w’igihe",
+      "kindSpecial": "Umusanzu udasanzwe",
+      "shareCount": "Inyuguti z’amashe",
+      "amount": "Amafaranga",
+      "method": "Uburyo bwo kwishyura",
+      "date": "Itariki",
+      "reference": "Referansi",
+      "total": "Igiteranyo",
+      "record": "Andika",
+      "balances": "Imyenda y’umunyamuryango",
+      "history": "Amateka y’umusanzu",
+      "status": "Imimerere",
+      "active": "Yanditswe",
+      "reversed": "Umusanzu wahagaritswe",
+      "reverse": "Hagarara",
+      "reverseTitle": "Hagarika umusanzu",
+      "reason": "Impamvu",
+      "recorded": "Umusanzu wanditswe mu bitabo",
+      "valueSaved": "Agaciro bibitswe",
+      "invalidValue": "Andika agaciro karenze zeru"
     }
   },
   "orgTerms": {

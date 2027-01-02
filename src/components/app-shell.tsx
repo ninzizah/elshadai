@@ -20,7 +20,19 @@ import {
   Store,
   Users,
 } from "lucide-react";
-import { Truck, ChefHat, UserCog, FileClock, CalendarCheck, BookOpen, CupSoda, UtensilsCrossed, Wheat, Landmark, Boxes } from "lucide-react";
+import {
+  Truck,
+  ChefHat,
+  UserCog,
+  FileClock,
+  CalendarCheck,
+  BookOpen,
+  CupSoda,
+  UtensilsCrossed,
+  Wheat,
+  Landmark,
+  Boxes,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
@@ -29,7 +41,7 @@ import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { ORG_CONFIG, orgAllows, orgTypeOf } from "@/lib/org-types";
 import { Shield } from "lucide-react";
 import { hasProductionModule, hasServiceModule } from "@/lib/business-types";
-import { GraduationCap, Wallet, HardHat, BadgeDollarSign, Handshake } from "lucide-react";
+import { GraduationCap, Wallet, HardHat, BadgeDollarSign, Handshake, Coins } from "lucide-react";
 import { useMe } from "@/hooks/useDepartments";
 import { ForcePasswordChange } from "@/components/force-password-change";
 import { Palette, BookUser, CalendarDays } from "lucide-react";
@@ -62,12 +74,33 @@ function useNav(): NavItem[] {
     { to: "/church", label: t("church.home"), icon: ChurchIcon, group: "church" },
     { to: "/church-services", label: t("church.services.nav"), icon: Users, group: "church" },
     { to: "/church-people", label: t("church.people.nav"), icon: BookUser, group: "church" },
-    { to: "/church-activities", label: t("church.activities.nav"), icon: CalendarDays, group: "church" },
+    {
+      to: "/church-activities",
+      label: t("church.activities.nav"),
+      icon: CalendarDays,
+      group: "church",
+    },
     { to: "/church-worship", label: t("worship.nav"), icon: BookOpen, group: "church" },
     { to: "/church-appearance", label: t("appearance.nav"), icon: Palette, group: "church" },
     { to: "/cooperative", label: t("cooperative.title"), icon: Handshake, group: "cooperative" },
-    { to: "/cooperative/members", label: t("cooperative.members"), icon: Users, group: "cooperative" },
-    { to: "/construction-suppliers", label: t("construction.suppliers.title"), icon: Truck, group: "construction" },
+    {
+      to: "/cooperative/members",
+      label: t("cooperative.members"),
+      icon: Users,
+      group: "cooperative",
+    },
+    {
+      to: "/cooperative/shares",
+      label: t("cooperative.shares"),
+      icon: Coins,
+      group: "cooperative",
+    },
+    {
+      to: "/construction-suppliers",
+      label: t("construction.suppliers.title"),
+      icon: Truck,
+      group: "construction",
+    },
     { to: "/dashboard", label: t("nav.dashboard"), icon: LayoutDashboard, group: "sell" },
     { to: "/sales", label: t("nav.sales"), icon: ShoppingCart, group: "sell" },
 
@@ -91,8 +124,20 @@ function useNav(): NavItem[] {
   ];
   // Screens that only make sense for people who run the organisation (owner + manager).
   const MANAGER_ONLY = [
-    "/purchases", "/reports", "/assets", "/staff", "/attendance", "/audit", "/settings",
-    "/school", "/students", "/school-purchases", "/school-budget", "/payroll", "/school-parents", "/bank-reconciliation",
+    "/purchases",
+    "/reports",
+    "/assets",
+    "/staff",
+    "/attendance",
+    "/audit",
+    "/settings",
+    "/school",
+    "/students",
+    "/school-purchases",
+    "/school-budget",
+    "/payroll",
+    "/school-parents",
+    "/bank-reconciliation",
     "/construction-suppliers",
   ];
   const AUDITOR_SCREENS = ["/finance", "/reports", "/audit", "/history"];
@@ -136,7 +181,11 @@ function useAccessGuard(nav: NavItem[]) {
   const bakery = useBakeryMode();
   const { org, known } = useOrgType();
   const ready = !!me && known && !bakery.loading;
-  const home = me?.isAuditor ? "/finance" : org === "business" && bakery.active ? "/bakery" : ORG_CONFIG[org].home;
+  const home = me?.isAuditor
+    ? "/finance"
+    : org === "business" && bakery.active
+      ? "/bakery"
+      : ORG_CONFIG[org].home;
   const allowed =
     !ready ||
     nav.some((i) => loc.pathname === i.to || loc.pathname.startsWith(i.to + "/")) ||
@@ -149,7 +198,8 @@ function useAccessGuard(nav: NavItem[]) {
   useEffect(() => {
     if (!ready || landed.current) return;
     landed.current = true;
-    if (loc.pathname === "/dashboard" && home !== "/dashboard") navigate({ to: home, replace: true });
+    if (loc.pathname === "/dashboard" && home !== "/dashboard")
+      navigate({ to: home, replace: true });
   }, [ready, home, loc.pathname, navigate]);
 }
 
@@ -170,7 +220,11 @@ function ModeSwitch({ onNavigate }: { onNavigate?: () => void }) {
         navigate({ to: next ? "/dashboard" : "/bakery" });
       }}
     >
-      {bakery.fullMode ? <Croissant className="h-4 w-4" /> : <LayoutDashboard className="h-4 w-4" />}
+      {bakery.fullMode ? (
+        <Croissant className="h-4 w-4" />
+      ) : (
+        <LayoutDashboard className="h-4 w-4" />
+      )}
       {bakery.fullMode ? t("bakery.switchToBakery") : t("bakery.switchToFull")}
     </Button>
   );
@@ -273,7 +327,6 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-
 export function AppShell() {
   const { t } = useTranslation();
   const { data: business } = useBusiness();
@@ -288,9 +341,18 @@ export function AppShell() {
   const branding = useChurchBranding(isChurch);
   const prefs = useThemePrefs(isChurch);
   useApplyChurchTheme(isChurch, branding.data, prefs.data);
-  const brandMark = isChurch && branding.data?.logoUrl
-    ? <img src={branding.data.logoUrl} alt="" className="h-8 w-8 shrink-0 rounded-sm object-contain" />
-    : isChurch ? <ChurchIcon className="h-5 w-5 text-sidebar-primary" /> : <Store className="h-5 w-5 text-sidebar-primary" />;
+  const brandMark =
+    isChurch && branding.data?.logoUrl ? (
+      <img
+        src={branding.data.logoUrl}
+        alt=""
+        className="h-8 w-8 shrink-0 rounded-sm object-contain"
+      />
+    ) : isChurch ? (
+      <ChurchIcon className="h-5 w-5 text-sidebar-primary" />
+    ) : (
+      <Store className="h-5 w-5 text-sidebar-primary" />
+    );
   // Parent/guardian accounts never use the school's internal screens.
   useEffect(() => {
     if (business) return;
@@ -315,7 +377,9 @@ export function AppShell() {
           {brandMark}
           <div className="min-w-0">
             <div className="truncate text-sm font-semibold">{business?.name ?? "Elshadai"}</div>
-            <div className="truncate text-xs text-sidebar-foreground/60">{business?.owner_name}</div>
+            <div className="truncate text-xs text-sidebar-foreground/60">
+              {business?.owner_name}
+            </div>
           </div>
         </div>
         <div className="flex-1 overflow-y-auto">
@@ -323,7 +387,12 @@ export function AppShell() {
         </div>
         <div className="space-y-1 border-t border-sidebar-border p-3">
           <ModeSwitch />
-          <Button variant="ghost" size="sm" onClick={signOut} className="w-full justify-start gap-3 text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={signOut}
+            className="w-full justify-start gap-3 text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+          >
             <LogOut className="h-4 w-4" /> {t("nav.signOut")}
           </Button>
         </div>
@@ -338,7 +407,10 @@ export function AppShell() {
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="flex h-full w-72 flex-col bg-sidebar p-0 text-sidebar-foreground">
+              <SheetContent
+                side="left"
+                className="flex h-full w-72 flex-col bg-sidebar p-0 text-sidebar-foreground"
+              >
                 <SheetTitle className="sr-only">{t("nav.groups.more")}</SheetTitle>
                 <div className="flex h-16 shrink-0 items-center gap-2 border-b border-sidebar-border px-5">
                   {brandMark}
@@ -349,7 +421,12 @@ export function AppShell() {
                 </div>
                 <div className="shrink-0 space-y-1 border-t border-sidebar-border p-3">
                   <ModeSwitch onNavigate={() => setMenuOpen(false)} />
-                  <Button variant="ghost" size="sm" onClick={signOut} className="w-full justify-start gap-3 text-sidebar-foreground/80 hover:bg-sidebar-accent">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={signOut}
+                    className="w-full justify-start gap-3 text-sidebar-foreground/80 hover:bg-sidebar-accent"
+                  >
                     <LogOut className="h-4 w-4" /> {t("nav.signOut")}
                   </Button>
                 </div>
@@ -363,13 +440,20 @@ export function AppShell() {
             {me?.name && (
               <div className="hidden text-right sm:block">
                 <div className="text-xs font-medium leading-tight">{me.name}</div>
-                <div className="text-[11px] leading-tight text-muted-foreground">{t(`staff.roles.${me.role}`)}</div>
+                <div className="text-[11px] leading-tight text-muted-foreground">
+                  {t(`staff.roles.${me.role}`)}
+                </div>
               </div>
             )}
             <LanguageSwitcher />
           </div>
         </header>
-        <main className={cn("min-w-0 flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-6 md:pb-6", bakery.active ? "pb-40" : "pb-24")}>
+        <main
+          className={cn(
+            "min-w-0 flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-6 md:pb-6",
+            bakery.active ? "pb-40" : "pb-24",
+          )}
+        >
           <Outlet />
         </main>
         {bakery.active && <BottomTabs onMore={() => setMenuOpen(true)} />}

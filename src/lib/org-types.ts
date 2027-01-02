@@ -7,7 +7,17 @@ export const ORG_TYPES = ["business", "school", "construction", "church", "coope
 export type OrgType = (typeof ORG_TYPES)[number];
 
 /** Screens shared by every organisation (money, people, records). */
-const SHARED = ["/expenses", "/reports", "/finance", "/assets", "/staff", "/attendance", "/history", "/audit", "/settings"];
+const SHARED = [
+  "/expenses",
+  "/reports",
+  "/finance",
+  "/assets",
+  "/staff",
+  "/attendance",
+  "/history",
+  "/audit",
+  "/settings",
+];
 
 export type OrgConfig = {
   home: string;
@@ -21,14 +31,35 @@ export const ORG_CONFIG: Record<OrgType, OrgConfig> = {
   business: {
     home: "/dashboard",
     modules: [
-      "/dashboard", "/sales", "/inventory", "/purchases", "/production", "/ingredients", "/recipes",
-      "/beverages", "/buffet", "/beverage-sales", "/buffet-sales", "/customers", "/bakery", ...SHARED,
+      "/dashboard",
+      "/sales",
+      "/inventory",
+      "/purchases",
+      "/production",
+      "/ingredients",
+      "/recipes",
+      "/beverages",
+      "/buffet",
+      "/beverage-sales",
+      "/buffet-sales",
+      "/customers",
+      "/bakery",
+      ...SHARED,
     ],
     navGroups: ["bakery", "sell", "stock", "money", "business", "more"],
   },
   school: {
     home: "/school",
-    modules: ["/school", "/students", "/school-purchases", "/school-budget", "/payroll", "/school-parents", "/bank-reconciliation", ...SHARED],
+    modules: [
+      "/school",
+      "/students",
+      "/school-purchases",
+      "/school-budget",
+      "/payroll",
+      "/school-parents",
+      "/bank-reconciliation",
+      ...SHARED,
+    ],
     navGroups: ["school", "money", "business", "more"],
   },
   construction: {
@@ -38,15 +69,31 @@ export const ORG_CONFIG: Record<OrgType, OrgConfig> = {
   },
   church: {
     home: "/church",
-    modules: ["/church", "/church-services", "/church-worship", "/church-appearance", "/church-people", "/church-activities", ...SHARED],
+    modules: [
+      "/church",
+      "/church-services",
+      "/church-worship",
+      "/church-appearance",
+      "/church-people",
+      "/church-activities",
+      ...SHARED,
+    ],
     navGroups: ["church", "money", "business", "more"],
   },
   cooperative: {
     home: "/cooperative",
     // No /staff or /attendance: cooperatives manage members, not employees.
     modules: [
-      "/cooperative", "/cooperative/members",
-      "/expenses", "/reports", "/finance", "/assets", "/history", "/audit", "/settings",
+      "/cooperative",
+      "/cooperative/members",
+      "/cooperative/shares",
+      "/expenses",
+      "/reports",
+      "/finance",
+      "/assets",
+      "/history",
+      "/audit",
+      "/settings",
     ],
     navGroups: ["cooperative", "money", "business", "more"],
   },

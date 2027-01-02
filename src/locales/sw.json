@@ -1943,6 +1943,38 @@
         "update": "Imesasishwa",
         "delete": "Imefutwa"
       }
+    },
+    "sharesPage": {
+      "shareValue": "Thamani ya hisa",
+      "currentValue": "Thamani ya sasa ya hisa",
+      "newValue": "Thamani mpya",
+      "saveValue": "Hifadhi thamani",
+      "shareValueHint": "Thamani moja kwa kila hisa kwa ushirika huu. Kubadilisha hakubadili maingilio yaliyopita.",
+      "recordTitle": "Rekodi mchango",
+      "member": "Mwanachama",
+      "selectMember": "Chagua mwanachama",
+      "kind": "Aina",
+      "kindShare": "Ununuzi wa hisa",
+      "kindRegular": "Mchango wa kawaida",
+      "kindSpecial": "Mchango maalum",
+      "shareCount": "Idadi ya hisa",
+      "amount": "Kiasi",
+      "method": "Njia ya malipo",
+      "date": "Tarehe",
+      "reference": "Rejea",
+      "total": "Jumla",
+      "record": "Rekodi",
+      "balances": "Saldo ya mwanachama",
+      "history": "Historia ya michango",
+      "status": "Hali",
+      "active": "Imerekodiwa",
+      "reversed": "Mchango umefutwa",
+      "reverse": "Futa",
+      "reverseTitle": "Futa mchango",
+      "reason": "Sababu",
+      "recorded": "Mchango umerekodiwa kwenye daftari",
+      "valueSaved": "Thamani imehifadhiwa",
+      "invalidValue": "Weka thamani kubwa kuliko sifuri"
     }
   },
   "orgTerms": {

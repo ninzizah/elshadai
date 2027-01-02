@@ -1944,6 +1944,38 @@
         "update": "Updated",
         "delete": "Deleted"
       }
+    },
+    "sharesPage": {
+      "shareValue": "Share value",
+      "currentValue": "Current share value",
+      "newValue": "New share value",
+      "saveValue": "Save share value",
+      "shareValueHint": "One fixed value per share for this cooperative. Changing it does not alter past postings.",
+      "recordTitle": "Record contribution",
+      "member": "Member",
+      "selectMember": "Choose a member",
+      "kind": "Type",
+      "kindShare": "Share purchase",
+      "kindRegular": "Regular contribution",
+      "kindSpecial": "Special contribution",
+      "shareCount": "Number of shares",
+      "amount": "Amount",
+      "method": "Payment method",
+      "date": "Date",
+      "reference": "Reference",
+      "total": "Total",
+      "record": "Record contribution",
+      "balances": "Member balances",
+      "history": "Contribution history",
+      "status": "Status",
+      "active": "Posted",
+      "reversed": "Contribution reversed",
+      "reverse": "Reverse",
+      "reverseTitle": "Reverse contribution",
+      "reason": "Reason",
+      "recorded": "Contribution posted to the ledger",
+      "valueSaved": "Share value saved",
+      "invalidValue": "Enter a share value greater than zero"
     }
   },
   "orgTerms": {

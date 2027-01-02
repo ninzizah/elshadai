@@ -21,9 +21,17 @@ export const Route = createFileRoute("/_authenticated/cooperative")({
   head: () => ({
     meta: [
       { title: "Cooperative — Elshadai" },
-      { name: "description", content: "Cooperative dashboard: members, shares, agriculture, dairy, production and cooperative finance." },
+      {
+        name: "description",
+        content:
+          "Cooperative dashboard: members, shares, agriculture, dairy, production and cooperative finance.",
+      },
       { property: "og:title", content: "Cooperative — Elshadai" },
-      { property: "og:description", content: "Cooperative dashboard: members, shares, agriculture, dairy, production and cooperative finance." },
+      {
+        property: "og:description",
+        content:
+          "Cooperative dashboard: members, shares, agriculture, dairy, production and cooperative finance.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -40,7 +48,7 @@ type ModuleTile = {
 
 const MODULES: ModuleTile[] = [
   { key: "members", icon: Users, to: "/cooperative/members" },
-  { key: "shares", icon: Coins, to: null },
+  { key: "shares", icon: Coins, to: "/cooperative/shares" },
   { key: "agri", icon: Sprout, to: null },
   { key: "production", icon: Factory, to: null },
   { key: "finance", icon: Landmark, to: "/finance" },
@@ -108,7 +116,11 @@ function CooperativeHome() {
           {MODULES.map((m) => {
             const Icon = m.icon;
             const body = (
-              <Card className={m.to ? "h-full transition-colors hover:bg-muted/50" : "h-full opacity-80"}>
+              <Card
+                className={
+                  m.to ? "h-full transition-colors hover:bg-muted/50" : "h-full opacity-80"
+                }
+              >
                 <CardHeader className="flex-row items-center gap-3 space-y-0 pb-2">
                   <Icon className="h-5 w-5 shrink-0 text-primary" />
                   <CardTitle className="text-base">{t(`cooperative.${m.key}`)}</CardTitle>
@@ -122,7 +134,9 @@ function CooperativeHome() {
               </Card>
             );
             return m.to ? (
-              <Link key={m.key} to={m.to}>{body}</Link>
+              <Link key={m.key} to={m.to}>
+                {body}
+              </Link>
             ) : (
               <div key={m.key}>{body}</div>
             );

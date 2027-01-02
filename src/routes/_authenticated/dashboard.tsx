@@ -523,7 +523,7 @@ function Dashboard() {
 
 const COOP_MODULES = [
   { key: "members", to: "/cooperative/members", ready: true },
-  { key: "shares", to: null, ready: false },
+  { key: "shares", to: "/cooperative/shares", ready: true },
   { key: "agri", to: null, ready: false },
   { key: "production", to: null, ready: false },
   { key: "finance", to: "/finance", ready: true },

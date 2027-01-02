@@ -1944,6 +1944,38 @@
         "update": "Mis à jour",
         "delete": "Supprimé"
       }
+    },
+    "sharesPage": {
+      "shareValue": "Valeur de part",
+      "currentValue": "Valeur actuelle d’une part",
+      "newValue": "Nouvelle valeur",
+      "saveValue": "Enregistrer la valeur",
+      "shareValueHint": "Une valeur fixe par part. La modifier ne change pas les écritures passées.",
+      "recordTitle": "Enregistrer une contribution",
+      "member": "Membre",
+      "selectMember": "Choisir un membre",
+      "kind": "Type",
+      "kindShare": "Achat de parts",
+      "kindRegular": "Contribution régulière",
+      "kindSpecial": "Contribution spéciale",
+      "shareCount": "Nombre de parts",
+      "amount": "Montant",
+      "method": "Mode de paiement",
+      "date": "Date",
+      "reference": "Référence",
+      "total": "Total",
+      "record": "Enregistrer",
+      "balances": "Solde du membre",
+      "history": "Historique des contributions",
+      "status": "Statut",
+      "active": "Comptabilisée",
+      "reversed": "Contribution annulée",
+      "reverse": "Annuler",
+      "reverseTitle": "Annuler la contribution",
+      "reason": "Motif",
+      "recorded": "Contribution comptabilisée",
+      "valueSaved": "Valeur enregistrée",
+      "invalidValue": "Entrez une valeur supérieure à zéro"
     }
   },
   "orgTerms": {
